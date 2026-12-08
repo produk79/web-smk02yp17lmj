@@ -1,0 +1,4 @@
+[08-Dec-2026 10:15:32 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to undefined function lacak_ringkasan() in C:\Users\win10\Documents\Qoder\2026-12-07\ed891eb5\website-smk\admin\index.php:14
+Stack trace:
+#0 {main}
+  thrown in C:\Users\win10\Documents\Qoder\2026-12-07\ed891eb5\website-smk\admin\index.php on line 14

@@ -1,0 +1,506 @@
+{
+    "berita": [
+        {
+            "id": 12,
+            "category": "berita",
+            "title": "Kontingen Pramuka Raih Juara 3 Olimpiade Matematika SMK",
+            "slug": "kontingen-pramuka-raih-juara-3-olimpiade-matematika-smk-3765bd",
+            "excerpt": "Acara ini merupakan agenda rutin sekolah yang selalu dinanti oleh para siswa.",
+            "content": "<p>Acara ini merupakan agenda rutin sekolah yang selalu dinanti oleh para siswa.</p><p>Para peserta mengaku mendapatkan banyak pengalaman berharga selama mengikuti kegiatan.</p><p>Kepala sekolah menyampaikan rasa bangga atas capaian ini dan berharap menjadi motivasi bagi siswa lainnya.</p><p>Kerja sama yang baik antara siswa, guru, dan pihak terkait menjadi kunci keberhasilan acara ini.</p>",
+            "image": "lab-komputer.jpg",
+            "author": "Humas SMKCN",
+            "is_featured": 0,
+            "published_at": "2026-11-02 11:31:49"
+        },
+        {
+            "id": 11,
+            "category": "berita",
+            "title": "Tim Futsal Sekolah Sukses Ikuti Workshop Robotik dan IoT",
+            "slug": "tim-futsal-sekolah-sukses-ikuti-workshop-robotik-dan-iot-f523a8",
+            "excerpt": "Acara ini berlangsung meriah dan mendapat sambutan hangat dari seluruh warga sekolah.",
+            "content": "<p>Acara ini berlangsung meriah dan mendapat sambutan hangat dari seluruh warga sekolah.</p><p>Dokumentasi lengkap kegiatan dapat dilihat pada galeri website sekolah.</p><p>Antusiasme terlihat dari banyaknya siswa yang berpartisipasi aktif dari awal hingga akhir acara.</p><p>Para peserta mengaku mendapatkan banyak pengalaman berharga selama mengikuti kegiatan.</p>",
+            "image": "robotik.jpg",
+            "author": "Humas SMKCN",
+            "is_featured": 0,
+            "published_at": "2026-10-23 19:20:39"
+        },
+        {
+            "id": 10,
+            "category": "berita",
+            "title": "Siswa AKL Berhasil Lolos ke Lomba Debat Bahasa Indonesia",
+            "slug": "siswa-akl-berhasil-lolos-ke-lomba-debat-bahasa-indonesia-0b0c55",
+            "excerpt": "Kegiatan ini diselenggarakan di lingkungan sekolah dan diikuti oleh seluruh siswa serta dewan guru dengan penuh semangat.",
+            "content": "<p>Kegiatan ini diselenggarakan di lingkungan sekolah dan diikuti oleh seluruh siswa serta dewan guru dengan penuh semangat.</p><p>Kerja sama yang baik antara siswa, guru, dan pihak terkait menjadi kunci keberhasilan acara ini.</p><p>Persiapan dilakukan secara intensif selama beberapa pekan dengan bimbingan para guru.</p><p>Kegiatan ini merupakan bagian dari program unggulan sekolah dalam mencetak lulusan yang terampil dan berkarakter.</p>",
+            "image": "bengkel.jpg",
+            "author": "Humas SMKCN",
+            "is_featured": 0,
+            "published_at": "2026-10-21 14:10:06"
+        },
+        {
+            "id": 9,
+            "category": "berita",
+            "title": "Siswa TBSM Ikuti Bazar Kewirausahaan Sekolah",
+            "slug": "siswa-tbsm-ikuti-bazar-kewirausahaan-sekolah-12c7b5",
+            "excerpt": "Acara ini merupakan agenda rutin sekolah yang selalu dinanti oleh para siswa.",
+            "content": "<p>Acara ini merupakan agenda rutin sekolah yang selalu dinanti oleh para siswa.</p><p>Hasil kegiatan ini akan ditindaklanjuti dengan program pembinaan berkelanjutan.</p><p>Kegiatan ini merupakan bagian dari program unggulan sekolah dalam mencetak lulusan yang terampil dan berkarakter.</p><p>Persiapan dilakukan secara intensif selama beberapa pekan dengan bimbingan para guru.</p>",
+            "image": "kunjungan.jpg",
+            "author": "Humas SMKCN",
+            "is_featured": 0,
+            "published_at": "2026-11-14 06:56:48"
+        },
+        {
+            "id": 8,
+            "category": "berita",
+            "title": "Tim Robotik Sekolah Gelar Kegiatan Donor Darah PMR",
+            "slug": "tim-robotik-sekolah-gelar-kegiatan-donor-darah-pmr-946573",
+            "excerpt": "Kegiatan yang berlangsung sejak pagi ini diikuti ratusan siswa dari berbagai jurusan.",
+            "content": "<p>Kegiatan yang berlangsung sejak pagi ini diikuti ratusan siswa dari berbagai jurusan.</p><p>Para peserta mengaku mendapatkan banyak pengalaman berharga selama mengikuti kegiatan.</p><p>Kepala sekolah menyampaikan rasa bangga atas capaian ini dan berharap menjadi motivasi bagi siswa lainnya.</p><p>Seluruh peserta diharapkan dapat menerapkan ilmu yang diperoleh dalam kehidupan sehari-hari.</p>",
+            "image": "gedung.jpg",
+            "author": "Humas SMKCN",
+            "is_featured": 0,
+            "published_at": "2026-12-04 11:34:30"
+        },
+        {
+            "id": 7,
+            "category": "berita",
+            "title": "Kontingen Pramuka Raih Juara 3 Bazar Kewirausahaan Sekolah",
+            "slug": "kontingen-pramuka-raih-juara-3-bazar-kewirausahaan-sekolah-c221bc",
+            "excerpt": "Acara ini berlangsung meriah dan mendapat sambutan hangat dari seluruh warga sekolah.",
+            "content": "<p>Acara ini berlangsung meriah dan mendapat sambutan hangat dari seluruh warga sekolah.</p><p>Kerja sama yang baik antara siswa, guru, dan pihak terkait menjadi kunci keberhasilan acara ini.</p><p>Persiapan dilakukan secara intensif selama beberapa pekan dengan bimbingan para guru.</p><p>Seluruh peserta diharapkan dapat menerapkan ilmu yang diperoleh dalam kehidupan sehari-hari.</p>",
+            "image": "kepsek.jpg",
+            "author": "Humas SMKCN",
+            "is_featured": 0,
+            "published_at": "2026-12-03 18:32:46"
+        },
+        {
+            "id": 6,
+            "category": "berita",
+            "title": "Siswa Kelas XII Selenggarakan Lomba Desain Grafis Nasional",
+            "slug": "siswa-kelas-xii-selenggarakan-lomba-desain-grafis-nasional-4dbe03",
+            "excerpt": "Acara ini merupakan agenda rutin sekolah yang selalu dinanti oleh para siswa.",
+            "content": "<p>Acara ini merupakan agenda rutin sekolah yang selalu dinanti oleh para siswa.</p><p>Kegiatan ini merupakan bagian dari program unggulan sekolah dalam mencetak lulusan yang terampil dan berkarakter.</p><p>Dukungan orang tua dan komite sekolah turut menyukseskan jalannya kegiatan ini.</p><p>Para peserta mengaku mendapatkan banyak pengalaman berharga selama mengikuti kegiatan.</p>",
+            "image": "hero-campus.jpg",
+            "author": "Humas SMKCN",
+            "is_featured": 0,
+            "published_at": "2026-11-17 12:23:26"
+        },
+        {
+            "id": 5,
+            "category": "berita",
+            "title": "Siswa TBSM Raih Juara 2 Bazar Kewirausahaan Sekolah",
+            "slug": "siswa-tbsm-raih-juara-2-bazar-kewirausahaan-sekolah-069e8e",
+            "excerpt": "Kegiatan ini diselenggarakan di lingkungan sekolah dan diikuti oleh seluruh siswa serta dewan guru dengan penuh semangat.",
+            "content": "<p>Kegiatan ini diselenggarakan di lingkungan sekolah dan diikuti oleh seluruh siswa serta dewan guru dengan penuh semangat.</p><p>Dokumentasi lengkap kegiatan dapat dilihat pada galeri website sekolah.</p><p>Kerja sama yang baik antara siswa, guru, dan pihak terkait menjadi kunci keberhasilan acara ini.</p><p>Kegiatan ini berlangsung lancar dan mendapat apresiasi dari seluruh peserta serta guru pembimbing.</p>",
+            "image": "gedung.jpg",
+            "author": "Humas SMKCN",
+            "is_featured": 0,
+            "published_at": "2026-10-21 21:39:20"
+        },
+        {
+            "id": 4,
+            "category": "berita",
+            "title": "Tim Futsal Sekolah Raih Juara 3 LKS Web Technologies",
+            "slug": "tim-futsal-sekolah-raih-juara-3-lks-web-technologies-040271",
+            "excerpt": "Acara ini berlangsung meriah dan mendapat sambutan hangat dari seluruh warga sekolah.",
+            "content": "<p>Acara ini berlangsung meriah dan mendapat sambutan hangat dari seluruh warga sekolah.</p><p>Kerja sama yang baik antara siswa, guru, dan pihak terkait menjadi kunci keberhasilan acara ini.</p><p>Dokumentasi lengkap kegiatan dapat dilihat pada galeri website sekolah.</p><p>Sekolah berkomitmen terus mendukung pengembangan minat dan bakat seluruh siswa.</p>",
+            "image": "lab-komputer.jpg",
+            "author": "Humas SMKCN",
+            "is_featured": 0,
+            "published_at": "2026-10-14 15:29:05"
+        },
+        {
+            "id": 3,
+            "category": "berita",
+            "title": "Siswa TBSM Gelar Bazar Kewirausahaan Sekolah",
+            "slug": "siswa-tbsm-gelar-bazar-kewirausahaan-sekolah-29a3ea",
+            "excerpt": "Kegiatan yang berlangsung sejak pagi ini diikuti ratusan siswa dari berbagai jurusan.",
+            "content": "<p>Kegiatan yang berlangsung sejak pagi ini diikuti ratusan siswa dari berbagai jurusan.</p><p>Kerja sama yang baik antara siswa, guru, dan pihak terkait menjadi kunci keberhasilan acara ini.</p><p>Seluruh peserta diharapkan dapat menerapkan ilmu yang diperoleh dalam kehidupan sehari-hari.</p><p>Para peserta mengaku mendapatkan banyak pengalaman berharga selama mengikuti kegiatan.</p>",
+            "image": "lab-komputer.jpg",
+            "author": "Humas SMKCN",
+            "is_featured": 0,
+            "published_at": "2026-11-20 11:50:32"
+        },
+        {
+            "id": 2,
+            "category": "berita",
+            "title": "Siswa TBSM Raih Penghargaan di Lomba Debat Bahasa Indonesia",
+            "slug": "siswa-tbsm-raih-penghargaan-di-lomba-debat-bahasa-indonesia-3ba196",
+            "excerpt": "Acara ini berlangsung meriah dan mendapat sambutan hangat dari seluruh warga sekolah.",
+            "content": "<p>Acara ini berlangsung meriah dan mendapat sambutan hangat dari seluruh warga sekolah.</p><p>Dukungan orang tua dan komite sekolah turut menyukseskan jalannya kegiatan ini.</p><p>Antusiasme terlihat dari banyaknya siswa yang berpartisipasi aktif dari awal hingga akhir acara.</p><p>Para peserta mengaku mendapatkan banyak pengalaman berharga selama mengikuti kegiatan.</p>",
+            "image": "kunjungan.jpg",
+            "author": "Humas SMKCN",
+            "is_featured": 0,
+            "published_at": "2026-11-21 01:10:53"
+        },
+        {
+            "id": 1,
+            "category": "berita",
+            "title": "Siswa Kelas XII Gelar Workshop Robotik dan IoT",
+            "slug": "siswa-kelas-xii-gelar-workshop-robotik-dan-iot-5e2ffa",
+            "excerpt": "Kegiatan ini diselenggarakan di lingkungan sekolah dan diikuti oleh seluruh siswa serta dewan guru dengan penuh semangat.",
+            "content": "<p>Kegiatan ini diselenggarakan di lingkungan sekolah dan diikuti oleh seluruh siswa serta dewan guru dengan penuh semangat.</p><p>Persiapan dilakukan secara intensif selama beberapa pekan dengan bimbingan para guru.</p><p>Sekolah berkomitmen terus mendukung pengembangan minat dan bakat seluruh siswa.</p><p>Seluruh peserta diharapkan dapat menerapkan ilmu yang diperoleh dalam kehidupan sehari-hari.</p>",
+            "image": "gedung.jpg",
+            "author": "Humas SMKCN",
+            "is_featured": 0,
+            "published_at": "2026-10-09 11:09:24"
+        }
+    ],
+    "pengumuman": [
+        {
+            "id": 8,
+            "category": "pengumuman",
+            "title": "Informasi Ujian Akhir Semester untuk Seluruh Warga Sekolah",
+            "slug": "informasi-ujian-akhir-semester-untuk-seluruh-warga-sekolah-d8836d",
+            "excerpt": "Diberitahukan kepada seluruh siswa dan orang tua/wali agar memperhatikan informasi berikut dengan saksama.",
+            "content": "<p>Diberitahukan kepada seluruh siswa dan orang tua/wali SMK Cendekia Nusantara terkait hal berikut.</p><ul><li>Kegiatan: Informasi Ujian Akhir Semester untuk Seluruh Warga Sekolah</li><li>Informasi lengkap: papan pengumuman sekolah dan website resmi</li><li>Narahubung: wali kelas masing-masing</li></ul><p>Dukungan orang tua dan komite sekolah turut menyukseskan jalannya kegiatan ini.</p><p>Demikian pengumuman ini disampaikan. Atas perhatian dan kerja samanya kami ucapkan terima kasih.</p>",
+            "image": "",
+            "author": "Panitia Kegiatan",
+            "is_featured": 0,
+            "published_at": "2026-11-26 06:26:42"
+        },
+        {
+            "id": 7,
+            "category": "pengumuman",
+            "title": "Hasil Seleksi Lomba Kompetensi Siswa Telah Diumumkan",
+            "slug": "hasil-seleksi-lomba-kompetensi-siswa-telah-diumumkan-26608d",
+            "excerpt": "Diberitahukan kepada seluruh siswa dan orang tua/wali agar memperhatikan informasi berikut dengan saksama.",
+            "content": "<p>Diberitahukan kepada seluruh siswa dan orang tua/wali SMK Cendekia Nusantara terkait hal berikut.</p><ul><li>Kegiatan: Hasil Seleksi Lomba Kompetensi Siswa Telah Diumumkan</li><li>Informasi lengkap: papan pengumuman sekolah dan website resmi</li><li>Narahubung: wali kelas masing-masing</li></ul><p>Kegiatan ini merupakan bagian dari program unggulan sekolah dalam mencetak lulusan yang terampil dan berkarakter.</p><p>Demikian pengumuman ini disampaikan. Atas perhatian dan kerja samanya kami ucapkan terima kasih.</p>",
+            "image": "",
+            "author": "Panitia Kegiatan",
+            "is_featured": 0,
+            "published_at": "2026-11-24 19:30:23"
+        },
+        {
+            "id": 6,
+            "category": "pengumuman",
+            "title": "Jadwal Pentas Seni dan Gelar Karya Semester Genap Tahun Ajaran 2026/2027",
+            "slug": "jadwal-pentas-seni-dan-gelar-karya-semester-genap-tahun-ajaran-2026-2027-b43323",
+            "excerpt": "Diberitahukan kepada seluruh siswa dan orang tua/wali agar memperhatikan informasi berikut dengan saksama.",
+            "content": "<p>Diberitahukan kepada seluruh siswa dan orang tua/wali SMK Cendekia Nusantara terkait hal berikut.</p><ul><li>Kegiatan: Jadwal Pentas Seni dan Gelar Karya Semester Genap Tahun Ajaran 2026/2027</li><li>Informasi lengkap: papan pengumuman sekolah dan website resmi</li><li>Narahubung: wali kelas masing-masing</li></ul><p>Seluruh peserta diharapkan dapat menerapkan ilmu yang diperoleh dalam kehidupan sehari-hari.</p><p>Demikian pengumuman ini disampaikan. Atas perhatian dan kerja samanya kami ucapkan terima kasih.</p>",
+            "image": "",
+            "author": "Waka Kurikulum",
+            "is_featured": 0,
+            "published_at": "2026-12-02 14:04:40"
+        },
+        {
+            "id": 5,
+            "category": "pengumuman",
+            "title": "Pendaftaran Peringatan Hari Besar Dibuka Mulai Genap",
+            "slug": "pendaftaran-peringatan-hari-besar-dibuka-mulai-genap-ef57f1",
+            "excerpt": "Diberitahukan kepada seluruh siswa dan orang tua/wali agar memperhatikan informasi berikut dengan saksama.",
+            "content": "<p>Diberitahukan kepada seluruh siswa dan orang tua/wali SMK Cendekia Nusantara terkait hal berikut.</p><ul><li>Kegiatan: Pendaftaran Peringatan Hari Besar Dibuka Mulai Genap</li><li>Informasi lengkap: papan pengumuman sekolah dan website resmi</li><li>Narahubung: wali kelas masing-masing</li></ul><p>Dokumentasi lengkap kegiatan dapat dilihat pada galeri website sekolah.</p><p>Demikian pengumuman ini disampaikan. Atas perhatian dan kerja samanya kami ucapkan terima kasih.</p>",
+            "image": "",
+            "author": "Bagian Kesiswaan",
+            "is_featured": 0,
+            "published_at": "2026-12-06 15:17:38"
+        },
+        {
+            "id": 4,
+            "category": "pengumuman",
+            "title": "Libur Semester Peringatan Hari Besar dan Hari Efektif Semester Genap",
+            "slug": "libur-semester-peringatan-hari-besar-dan-hari-efektif-semester-genap-29d41f",
+            "excerpt": "Diberitahukan kepada seluruh siswa dan orang tua/wali agar memperhatikan informasi berikut dengan saksama.",
+            "content": "<p>Diberitahukan kepada seluruh siswa dan orang tua/wali SMK Cendekia Nusantara terkait hal berikut.</p><ul><li>Kegiatan: Libur Semester Peringatan Hari Besar dan Hari Efektif Semester Genap</li><li>Informasi lengkap: papan pengumuman sekolah dan website resmi</li><li>Narahubung: wali kelas masing-masing</li></ul><p>Dokumentasi lengkap kegiatan dapat dilihat pada galeri website sekolah.</p><p>Demikian pengumuman ini disampaikan. Atas perhatian dan kerja samanya kami ucapkan terima kasih.</p>",
+            "image": "",
+            "author": "Panitia Kegiatan",
+            "is_featured": 0,
+            "published_at": "2026-11-12 03:33:26"
+        },
+        {
+            "id": 3,
+            "category": "pengumuman",
+            "title": "Informasi Pembagian Rapor untuk Seluruh Warga Sekolah",
+            "slug": "informasi-pembagian-rapor-untuk-seluruh-warga-sekolah-12bbb6",
+            "excerpt": "Diberitahukan kepada seluruh siswa dan orang tua/wali agar memperhatikan informasi berikut dengan saksama.",
+            "content": "<p>Diberitahukan kepada seluruh siswa dan orang tua/wali SMK Cendekia Nusantara terkait hal berikut.</p><ul><li>Kegiatan: Informasi Pembagian Rapor untuk Seluruh Warga Sekolah</li><li>Informasi lengkap: papan pengumuman sekolah dan website resmi</li><li>Narahubung: wali kelas masing-masing</li></ul><p>Kepala sekolah menyampaikan rasa bangga atas capaian ini dan berharap menjadi motivasi bagi siswa lainnya.</p><p>Demikian pengumuman ini disampaikan. Atas perhatian dan kerja samanya kami ucapkan terima kasih.</p>",
+            "image": "",
+            "author": "Bagian Kesiswaan",
+            "is_featured": 0,
+            "published_at": "2026-11-27 03:48:16"
+        },
+        {
+            "id": 2,
+            "category": "pengumuman",
+            "title": "Perubahan Jadwal Pembagian Rapor Semester Genap",
+            "slug": "perubahan-jadwal-pembagian-rapor-semester-genap-3eb6aa",
+            "excerpt": "Diberitahukan kepada seluruh siswa dan orang tua/wali agar memperhatikan informasi berikut dengan saksama.",
+            "content": "<p>Diberitahukan kepada seluruh siswa dan orang tua/wali SMK Cendekia Nusantara terkait hal berikut.</p><ul><li>Kegiatan: Perubahan Jadwal Pembagian Rapor Semester Genap</li><li>Informasi lengkap: papan pengumuman sekolah dan website resmi</li><li>Narahubung: wali kelas masing-masing</li></ul><p>Seluruh peserta diharapkan dapat menerapkan ilmu yang diperoleh dalam kehidupan sehari-hari.</p><p>Demikian pengumuman ini disampaikan. Atas perhatian dan kerja samanya kami ucapkan terima kasih.</p>",
+            "image": "",
+            "author": "Panitia Kegiatan",
+            "is_featured": 0,
+            "published_at": "2026-11-21 19:34:47"
+        },
+        {
+            "id": 1,
+            "category": "pengumuman",
+            "title": "Libur Semester Lomba Kompetensi Siswa dan Hari Efektif Semester Ganjil",
+            "slug": "libur-semester-lomba-kompetensi-siswa-dan-hari-efektif-semester-ganjil-da49b0",
+            "excerpt": "Diberitahukan kepada seluruh siswa dan orang tua/wali agar memperhatikan informasi berikut dengan saksama.",
+            "content": "<p>Diberitahukan kepada seluruh siswa dan orang tua/wali SMK Cendekia Nusantara terkait hal berikut.</p><ul><li>Kegiatan: Libur Semester Lomba Kompetensi Siswa dan Hari Efektif Semester Ganjil</li><li>Informasi lengkap: papan pengumuman sekolah dan website resmi</li><li>Narahubung: wali kelas masing-masing</li></ul><p>Para peserta mengaku mendapatkan banyak pengalaman berharga selama mengikuti kegiatan.</p><p>Demikian pengumuman ini disampaikan. Atas perhatian dan kerja samanya kami ucapkan terima kasih.</p>",
+            "image": "",
+            "author": "Bursa Kerja Khusus (BKK)",
+            "is_featured": 0,
+            "published_at": "2026-11-20 02:21:06"
+        }
+    ],
+    "agenda": [
+        {
+            "id": 1,
+            "title": "Upacara Hari Besar",
+            "date": "2026-12-18",
+            "time": "10.00 WIB",
+            "location": "Online",
+            "description": "Informasi lebih lanjut hubungi wali kelas."
+        },
+        {
+            "id": 2,
+            "title": "Pembagian Rapor",
+            "date": "2026-12-28",
+            "time": "07.30 WIB",
+            "location": "Studio DKV",
+            "description": "Peserta diminta hadir 15 menit sebelum acara dimulai."
+        },
+        {
+            "id": 3,
+            "title": "Donor Darah PMR",
+            "date": "2027-01-18",
+            "time": "13.00 WIB",
+            "location": "Ruang Kelas Masing-masing",
+            "description": "Siswa wajib mengenakan seragam lengkap."
+        },
+        {
+            "id": 4,
+            "title": "Sosialisasi PKL",
+            "date": "2026-12-25",
+            "time": "08.00 WIB",
+            "location": "Bengkel Otomotif",
+            "description": "Informasi lebih lanjut hubungi wali kelas."
+        },
+        {
+            "id": 5,
+            "title": "Jalan Sehat Keluarga Sekolah",
+            "date": "2027-01-19",
+            "time": "13.00 WIB",
+            "location": "Perpustakaan",
+            "description": "Peserta diminta hadir 15 menit sebelum acara dimulai."
+        },
+        {
+            "id": 6,
+            "title": "Class Meeting",
+            "date": "2027-01-27",
+            "time": "08.00 WIB",
+            "location": "Laboratorium Komputer",
+            "description": "Informasi lebih lanjut hubungi wali kelas."
+        },
+        {
+            "id": 7,
+            "title": "Workshop Kewirausahaan",
+            "date": "2027-01-05",
+            "time": "08.00 WIB",
+            "location": "Studio DKV",
+            "description": "Seluruh siswa wajib hadir tepat waktu."
+        },
+        {
+            "id": 8,
+            "title": "Ujian Akhir Semester",
+            "date": "2027-01-03",
+            "time": "14.30 WIB",
+            "location": "Online",
+            "description": "Peserta diminta hadir 15 menit sebelum acara dimulai."
+        }
+    ],
+    "kegiatan": [
+        {
+            "id": 9,
+            "judul": "Pelatihan Robotik",
+            "tanggal": "2026-09-29",
+            "lokasi": "Perpustakaan Sekolah",
+            "deskripsi": "Kegiatan diikuti siswa dari berbagai jurusan dengan penuh antusias.",
+            "gambar": "gedung.jpg",
+            "kategori": "kegiatan"
+        },
+        {
+            "id": 8,
+            "judul": "Praktik Kerja Lapangan",
+            "tanggal": "2026-10-13",
+            "lokasi": "Aula Sekolah",
+            "deskripsi": "Seluruh peserta mengikuti rangkaian acara dari awal hingga akhir.",
+            "gambar": "lab-komputer.jpg",
+            "kategori": "kegiatan"
+        },
+        {
+            "id": 7,
+            "judul": "Kunjungan Industri",
+            "tanggal": "2026-09-09",
+            "lokasi": "Gedung Serbaguna",
+            "deskripsi": "Acara berlangsung meriah dan mendapat apresiasi dari warga sekolah.",
+            "gambar": "lab-komputer.jpg",
+            "kategori": "kegiatan"
+        },
+        {
+            "id": 6,
+            "judul": "Latihan Dasar Pramuka",
+            "tanggal": "2026-10-03",
+            "lokasi": "Masjid Sekolah",
+            "deskripsi": "Acara berlangsung meriah dan mendapat apresiasi dari warga sekolah.",
+            "gambar": "kunjungan.jpg",
+            "kategori": "kegiatan"
+        },
+        {
+            "id": 5,
+            "judul": "Lomba Kebersihan Kelas",
+            "tanggal": "2026-11-09",
+            "lokasi": "Gedung Serbaguna",
+            "deskripsi": "Kegiatan ini menjadi ajang mengasah keterampilan dan kreativitas siswa.",
+            "gambar": "pramuka.jpg",
+            "kategori": "kegiatan"
+        },
+        {
+            "id": 4,
+            "judul": "Pentas Seni Akhir Tahun",
+            "tanggal": "2026-09-23",
+            "lokasi": "Studio DKV",
+            "deskripsi": "Kegiatan diikuti siswa dari berbagai jurusan dengan penuh antusias.",
+            "gambar": "bengkel.jpg",
+            "kategori": "kegiatan"
+        },
+        {
+            "id": 3,
+            "judul": "Study Tour Edukasi",
+            "tanggal": "2026-09-17",
+            "lokasi": "Masjid Sekolah",
+            "deskripsi": "Acara berlangsung meriah dan mendapat apresiasi dari warga sekolah.",
+            "gambar": "kunjungan.jpg",
+            "kategori": "kegiatan"
+        },
+        {
+            "id": 2,
+            "judul": "Bazar Kewirausahaan",
+            "tanggal": "2026-10-10",
+            "lokasi": "Bengkel Otomotif",
+            "deskripsi": "Acara berlangsung meriah dan mendapat apresiasi dari warga sekolah.",
+            "gambar": "kepsek.jpg",
+            "kategori": "kegiatan"
+        },
+        {
+            "id": 1,
+            "judul": "Class Meeting",
+            "tanggal": "2026-08-26",
+            "lokasi": "Studio DKV",
+            "deskripsi": "Kegiatan diikuti siswa dari berbagai jurusan dengan penuh antusias.",
+            "gambar": "gedung.jpg",
+            "kategori": "kegiatan"
+        }
+    ],
+    "visi_misi": {
+        "visi": "Menjadi sekolah menengah kejuruan unggul yang menghasilkan lulusan terampil, berkarakter, berdaya saing global, dan berjiwa wirausaha pada tahun 2030.",
+        "misi": [
+            "Menyelenggarakan pembelajaran berbasis industri yang selaras dengan kebutuhan dunia kerja.",
+            "Mengembangkan kompetensi siswa melalui praktik, sertifikasi, dan kewirausahaan.",
+            "Menanamkan nilai-nilai karakter, kejujuran, dan kedisiplinan melalui pembiasaan.",
+            "Membangun kemitraan strategis dengan industri, perguruan tinggi, dan masyarakat.",
+            "Mengembangkan budaya mutu, inovasi, dan layanan pendidikan yang profesional."
+        ]
+    },
+    "profil": {
+        "tentang": "SMK Cendekia Nusantara berdiri sejak 1998 dan terus berkembang menjadi salah satu SMK terbaik di Jawa Timur. Dengan dukungan guru berpengalaman dan fasilitas modern, sekolah berkomitmen menghasilkan lulusan yang siap kerja, siap kuliah, dan siap berwirausaha.",
+        "sejarah": [
+            {
+                "tahun": "1998",
+                "judul": "Berdirinya Sekolah",
+                "deskripsi": "SMK Cendekia Nusantara resmi berdiri dengan 2 kompetensi keahlian awal: Teknik Komputer dan Jaringan serta Akuntansi, dengan jumlah siswa perdana 120 orang."
+            },
+            {
+                "tahun": "2005",
+                "judul": "Penambahan Kompetensi Keahlian",
+                "deskripsi": "Dibuka kompetensi keahlian Rekayasa Perangkat Lunak dan Teknik Kendaraan Ringan Otomotif seiring meningkatnya kebutuhan industri."
+            },
+            {
+                "tahun": "2008",
+                "judul": "Kerja Sama Industri Pertama",
+                "deskripsi": "Menandatangani MoU dengan industri otomotif nasional untuk program PKL dan rekrutmen lulusan."
+            },
+            {
+                "tahun": "2018",
+                "judul": "SMK Rujukan Nasional",
+                "deskripsi": "Ditetapkan sebagai SMK Rujukan Nasional oleh Direktorat PSMK, Kementerian Pendidikan dan Kebudayaan."
+            },
+            {
+                "tahun": "2021",
+                "judul": "Pembelajaran Digital",
+                "deskripsi": "Menerapkan pembelajaran campuran (blended learning) dengan platform digital sekolah."
+            },
+            {
+                "tahun": "2026",
+                "judul": "Menuju Sekolah Bertaraf Internasional",
+                "deskripsi": "Menjalin kerja sama dengan sekolah vokasi di 5 negara dan memperluas program magang industri ke luar negeri."
+            }
+        ]
+    },
+    "sambutan": {
+        "nama": "Drs. Bambang Suryadi, M.Pd.",
+        "jabatan": "Kepala Sekolah",
+        "foto": "kepsek.jpg",
+        "salam_pembuka": "Salam sejahtera bagi kita semua",
+        "isi": "<p>Selamat datang di website resmi SMK Cendekia Nusantara. Website ini menjadi jendela informasi bagi masyarakat untuk mengenal lebih dekat seluruh program dan kegiatan sekolah kami.</p><p>Kami percaya setiap anak memiliki potensi unggul. Melalui pendidikan vokasi yang bermutu, kami siap mengantarkan putra-putri bangsa menjadi generasi yang terampil, kreatif, dan berdaya saing.</p><p>Terima kasih atas kepercayaan Bapak/Ibu kepada sekolah kami. Mari bergandengan tangan memajukan pendidikan vokasi Indonesia.</p>",
+        "salam_penutup": "Salam hormat,"
+    },
+    "mitra": [
+        {
+            "id": 1,
+            "nama": "PT Astra Daihatsu Motor",
+            "logo": "img/mitra/astra.svg",
+            "website": "https://www.astra-daihatsu.com",
+            "urutan": 1
+        },
+        {
+            "id": 2,
+            "nama": "Telkom Indonesia",
+            "logo": "img/mitra/telkom.svg",
+            "website": "https://www.telkom.co.id",
+            "urutan": 2
+        },
+        {
+            "id": 3,
+            "nama": "PT PLN (Persero)",
+            "logo": "img/mitra/pln.svg",
+            "website": "https://www.pln.co.id",
+            "urutan": 3
+        },
+        {
+            "id": 4,
+            "nama": "Bank BRI",
+            "logo": "img/mitra/bri.svg",
+            "website": "https://www.bri.co.id",
+            "urutan": 4
+        },
+        {
+            "id": 5,
+            "nama": "Axioo Indonesia",
+            "logo": "img/mitra/axioo.svg",
+            "website": "https://axiooworld.com",
+            "urutan": 5
+        },
+        {
+            "id": 6,
+            "nama": "PT Yamaha Indonesia",
+            "logo": "img/mitra/yamaha.svg",
+            "website": "https://www.yamaha-motor.co.id",
+            "urutan": 6
+        },
+        {
+            "id": 7,
+            "nama": "Indomaret Group",
+            "logo": "img/mitra/indomaret.svg",
+            "website": "https://www.indomaret.co.id",
+            "urutan": 7
+        },
+        {
+            "id": 8,
+            "nama": "GoTo (Gojek-Tokopedia)",
+            "logo": "img/mitra/goto.svg",
+            "website": "https://www.gotocompany.com",
+            "urutan": 8
+        }
+    ]
+}
