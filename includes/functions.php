@@ -22,6 +22,25 @@ function base_path($path = '') {
 function asset($p)      { return base_path('/assets/' . $p); }
 function url_pages($p)  { return base_path('/pages/' . $p); }
 
+/**
+ * Path cookie yang aman untuk setcookie().
+ * PHP menolak path yang mengandung spasi, koma, titik koma, kutip, atau karakter
+ * kontrol — misalnya folder proyek "web smk". Setiap segmen di-encode agar tetap
+ * cocok dengan URL yang dipakai browser.
+ */
+function cookie_path($path = '/') {
+    $path = (string)$path;
+    if ($path === '') $path = '/';
+    if ($path[0] !== '/') $path = '/' . $path;
+    $segments = explode('/', $path);
+    foreach ($segments as $i => $seg) {
+        // Normalisasi dulu agar '%20' tidak berubah menjadi '%2520'.
+        $segments[$i] = rawurlencode(rawurldecode($seg));
+    }
+    $hasil = implode('/', $segments);
+    return $hasil === '' ? '/' : $hasil;
+}
+
 // URL gambar konten: mendukung nama file di assets/img, file unggahan di uploads/, dan URL penuh
 function img_url($img) {
     $img = (string)$img;

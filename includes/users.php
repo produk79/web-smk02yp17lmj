@@ -148,6 +148,121 @@ function users_pastikan_admin_turso() {
     }
 }
 
+// ====================== HAK AKSES PORTAL (SISWA & CALON SISWA) ======================
+
+/** Fitur portal yang dapat diatur untuk siswa dan calon siswa. */
+function portal_permission_features() {
+    return [
+        'portal'          => 'Portal Siswa (Dashboard)',
+        'portal-lengkapi' => 'Lengkapi Data Pendaftaran',
+        'portal-status'   => 'Lihat Status PPDB',
+        'portal-password' => 'Ubah Password',
+    ];
+}
+
+function portal_permission_roles() {
+    return ['siswa', 'calon'];
+}
+
+function portal_permission_file() {
+    return __DIR__ . '/../data/portal_permissions.json';
+}
+
+function portal_permission_defaults() {
+    return ['siswa' => true, 'calon' => true];
+}
+
+/** Semua izin portal; nilai null berarti belum diatur dan memakai default. */
+function portal_permission_all() {
+    static $all = null;
+    if ($all !== null) return $all;
+
+    $features = array_keys(portal_permission_features());
+    $all = [];
+    foreach (portal_permission_roles() as $role) {
+        foreach ($features as $feature) $all[$role][$feature] = null;
+    }
+
+    if (turso_enabled()) {
+        try {
+            $rows = turso_query("SELECT role, feature, allowed FROM role_permissions WHERE role IN ('siswa','calon')");
+            foreach ($rows as $row) {
+                $role = (string)($row['role'] ?? '');
+                $feature = (string)($row['feature'] ?? '');
+                if (isset($all[$role]) && array_key_exists($feature, $all[$role])) {
+                    $all[$role][$feature] = (int)$row['allowed'] === 1;
+                }
+            }
+        } catch (Throwable $e) { /* tabel akan dibuat saat hak akses disimpan */ }
+    } else {
+        $file = portal_permission_file();
+        $json = is_file($file) ? json_decode((string)file_get_contents($file), true) : [];
+        if (is_array($json)) {
+            foreach ($json as $role => $items) {
+                if (!isset($all[$role]) || !is_array($items)) continue;
+                foreach ($items as $feature => $allowed) {
+                    if (array_key_exists($feature, $all[$role])) $all[$role][$feature] = (bool)$allowed;
+                }
+            }
+        }
+    }
+
+    $defaults = portal_permission_defaults();
+    foreach ($all as $role => &$items) {
+        foreach ($items as $feature => $value) {
+            if ($value === null) $items[$feature] = !empty($defaults[$role]);
+        }
+    }
+    unset($items);
+    return $all;
+}
+
+function portal_permission_save($permissions) {
+    $features = array_keys(portal_permission_features());
+    $clean = [];
+    foreach (portal_permission_roles() as $role) {
+        $clean[$role] = [];
+        foreach ($features as $feature) {
+            $clean[$role][$feature] = !empty($permissions[$role][$feature]);
+        }
+    }
+
+    if (turso_enabled()) {
+        turso_exec('CREATE TABLE IF NOT EXISTS role_permissions (id INTEGER PRIMARY KEY AUTOINCREMENT, role TEXT NOT NULL, feature TEXT NOT NULL, allowed INTEGER NOT NULL DEFAULT 0, UNIQUE(role, feature))');
+        foreach ($clean as $role => $items) {
+            foreach ($items as $feature => $allowed) {
+                turso_exec('INSERT OR REPLACE INTO role_permissions (role, feature, allowed) VALUES (?, ?, ?)', [$role, $feature, $allowed ? 1 : 0]);
+            }
+        }
+    } else {
+        $dir = dirname(portal_permission_file());
+        if (!is_dir($dir)) @mkdir($dir, 0775, true);
+        @file_put_contents(portal_permission_file(), json_encode($clean, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT), LOCK_EX);
+    }
+    return $clean;
+}
+
+/** Cek apakah pengguna (siswa/calon) boleh membuka fitur portal tertentu. */
+function user_portal_boleh($feature) {
+    if (!user_login_cek()) return false;
+    if (user_role() === 'administrator') return true;
+    if (!in_array(user_role(), portal_permission_roles(), true)) return false;
+    $all = portal_permission_all();
+    return !empty($all[user_role()][$feature]);
+}
+
+/** Ekstrak nomor fitur portal dari nama file (mis. portal-lengkapi.php). */
+function portal_feature_key($page = null) {
+    if ($page === null) $page = basename($_SERVER['SCRIPT_NAME'] ?? '');
+    $map = [
+        'portal.php'           => 'portal',
+        'portal-lengkapi.php'  => 'portal-lengkapi',
+        'cek-status.php'       => 'portal-status',
+    ];
+    if (isset($map[$page])) return $map[$page];
+    return 'portal';
+}
+
 // ====================== SESI & LOGIN ======================
 
 function user_session_start() {

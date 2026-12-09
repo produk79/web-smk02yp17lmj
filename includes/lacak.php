@@ -27,7 +27,7 @@ function lacak_vid() {
         return $_COOKIE['vid'];
     }
     $vid = bin2hex(random_bytes(10));
-    setcookie('vid', $vid, time() + 63072000, base_path('/'));
+    setcookie('vid', $vid, time() + 63072000, cookie_path(base_path('/')));
     $_COOKIE['vid'] = $vid;
     return $vid;
 }
