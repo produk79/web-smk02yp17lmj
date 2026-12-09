@@ -1,0 +1,13 @@
+{
+    "users": [
+        {
+            "id": 1,
+            "email": "haris.ys01@gmail.com",
+            "username": "admin",
+            "password": "$2y$10$lWvge1t8f9rBfhmgNlO7b.PBQ6lIEgajaLYc6dhslKxqpr2xg5HPy",
+            "nama": "Administrator",
+            "role": "administrator",
+            "created_at": "2026-12-07 19:37:32"
+        }
+    ]
+}

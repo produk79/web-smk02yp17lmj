@@ -1,0 +1,232 @@
+CRITICAL - 2026-12-09 16:37:17 --> ErrorException: ini_set(): A session is active. You cannot change the session module's ini settings at this time
+in SYSTEMPATH\Session\Handlers\FileHandler.php on line 72.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'ini_set(): A session is active. You cannot change the session module\'s ini settings at this time', 'E:\\xampp\\htdocs\\websmk\\vendor\\codeigniter4\\framework\\system\\Session\\Handlers\\FileHandler.php', 72, [...])
+ 2 SYSTEMPATH\Session\Handlers\FileHandler.php(72): ini_set('session.save_path', 'E:\\xampp\\htdocs\\websmk\\writable\\session')
+ 3 SYSTEMPATH\Config\Services.php(686): CodeIgniter\Session\Handlers\FileHandler->__construct(Object(Config\Session), '::1')
+ 4 SYSTEMPATH\Config\BaseService.php(258): CodeIgniter\Config\Services::session(Object(Config\Session), false)
+ 5 SYSTEMPATH\Config\BaseService.php(199): CodeIgniter\Config\BaseService::__callStatic('session', [...])
+ 6 SYSTEMPATH\Config\Services.php(664): CodeIgniter\Config\BaseService::getSharedInstance('session', null)
+ 7 SYSTEMPATH\Config\BaseService.php(258): CodeIgniter\Config\Services::session()
+ 8 SYSTEMPATH\Common.php(982): CodeIgniter\Config\BaseService::__callStatic('session', [])
+ 9 SYSTEMPATH\CodeIgniter.php(1070): session()
+10 SYSTEMPATH\CodeIgniter.php(550): CodeIgniter\CodeIgniter->storePreviousURL(Object(CodeIgniter\HTTP\SiteURI))
+11 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+12 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+INFO - 2026-12-09 16:38:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:38:07 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+CRITICAL - 2026-12-09 16:38:07 --> RuntimeException: Gagal memulai session.
+in APPPATH\Helpers\users_helper.php on line 273.
+ 1 APPPATH\Views\layouts\header.php(2): user_session_start()
+ 2 SYSTEMPATH\View\View.php(228): include('E:\\xampp\\htdocs\\websmk\\app\\Views\\layouts\\header.php')
+ 3 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\View\View.php(469): CodeIgniter\View\View->render('layouts/header', null, true)
+ 5 APPPATH\Views\pages\home.php(1): CodeIgniter\View\View->include('layouts/header')
+ 6 SYSTEMPATH\View\View.php(228): include('E:\\xampp\\htdocs\\websmk\\app\\Views\\pages\\home.php')
+ 7 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 8 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('pages/home', [], true)
+ 9 APPPATH\Controllers\Home.php(46): view('pages/home', [...])
+10 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Home->index()
+11 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+12 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+INFO - 2026-12-09 16:38:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:38:26 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:38:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:38:36 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:38:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:38:37 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:38:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:38:38 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:38:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:38:39 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:38:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:38:39 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:38:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:38:40 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:38:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:38:41 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:38:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:38:42 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:38:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:38:43 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+CRITICAL - 2026-12-09 16:38:43 --> ErrorException: ini_set(): A session is active. You cannot change the session module's ini settings at this time
+in SYSTEMPATH\Session\Handlers\FileHandler.php on line 72.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'ini_set(): A session is active. You cannot change the session module\'s ini settings at this time', 'E:\\xampp\\htdocs\\websmk\\vendor\\codeigniter4\\framework\\system\\Session\\Handlers\\FileHandler.php', 72, [...])
+ 2 SYSTEMPATH\Session\Handlers\FileHandler.php(72): ini_set('session.save_path', 'E:\\xampp\\htdocs\\websmk\\writable\\session')
+ 3 SYSTEMPATH\Config\Services.php(686): CodeIgniter\Session\Handlers\FileHandler->__construct(Object(Config\Session), '::1')
+ 4 SYSTEMPATH\Config\BaseService.php(258): CodeIgniter\Config\Services::session(Object(Config\Session), false)
+ 5 SYSTEMPATH\Config\BaseService.php(199): CodeIgniter\Config\BaseService::__callStatic('session', [...])
+ 6 SYSTEMPATH\Config\Services.php(664): CodeIgniter\Config\BaseService::getSharedInstance('session', null)
+ 7 SYSTEMPATH\Config\BaseService.php(258): CodeIgniter\Config\Services::session()
+ 8 APPPATH\Helpers\users_helper.php(271): CodeIgniter\Config\BaseService::__callStatic('session', [])
+ 9 APPPATH\Views\layouts\header.php(2): user_session_start()
+10 SYSTEMPATH\View\View.php(228): include('E:\\xampp\\htdocs\\websmk\\app\\Views\\layouts\\header.php')
+11 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+12 SYSTEMPATH\View\View.php(469): CodeIgniter\View\View->render('layouts/header', null, true)
+13 APPPATH\Views\pages\daftar-ppdb.php(1): CodeIgniter\View\View->include('layouts/header')
+14 SYSTEMPATH\View\View.php(228): include('E:\\xampp\\htdocs\\websmk\\app\\Views\\pages\\daftar-ppdb.php')
+15 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+16 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('pages/daftar-ppdb', [], true)
+17 APPPATH\Controllers\DaftarPpdb.php(185): view('pages/daftar-ppdb', [...])
+18 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\DaftarPpdb->index()
+19 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DaftarPpdb))
+20 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+21 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+INFO - 2026-12-09 16:38:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:38:43 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+WARNING - 2026-12-09 16:38:43 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:38:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:38:44 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:38:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:38:44 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+WARNING - 2026-12-09 16:38:44 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:38:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:38:45 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:38:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:38:45 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+WARNING - 2026-12-09 16:38:45 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:38:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:38:46 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:38:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:38:46 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+WARNING - 2026-12-09 16:38:46 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:38:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:38:46 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:38:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:38:46 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+WARNING - 2026-12-09 16:38:46 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:38:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:38:47 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:38:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:38:47 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+WARNING - 2026-12-09 16:38:47 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:38:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:38:48 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:38:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:38:48 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:38:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:38:48 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+WARNING - 2026-12-09 16:38:48 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+CRITICAL - 2026-12-09 16:38:56 --> ErrorException: ini_set(): A session is active. You cannot change the session module's ini settings at this time
+in SYSTEMPATH\Session\Handlers\FileHandler.php on line 72.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'ini_set(): A session is active. You cannot change the session module\'s ini settings at this time', 'E:\\xampp\\htdocs\\websmk\\vendor\\codeigniter4\\framework\\system\\Session\\Handlers\\FileHandler.php', 72, [...])
+ 2 SYSTEMPATH\Session\Handlers\FileHandler.php(72): ini_set('session.save_path', 'E:\\xampp\\htdocs\\websmk\\writable\\session')
+ 3 SYSTEMPATH\Config\Services.php(686): CodeIgniter\Session\Handlers\FileHandler->__construct(Object(Config\Session), '::1')
+ 4 SYSTEMPATH\Config\BaseService.php(258): CodeIgniter\Config\Services::session(Object(Config\Session), false)
+ 5 SYSTEMPATH\Config\BaseService.php(199): CodeIgniter\Config\BaseService::__callStatic('session', [...])
+ 6 SYSTEMPATH\Config\Services.php(664): CodeIgniter\Config\BaseService::getSharedInstance('session', null)
+ 7 SYSTEMPATH\Config\BaseService.php(258): CodeIgniter\Config\Services::session()
+ 8 APPPATH\Helpers\users_helper.php(271): CodeIgniter\Config\BaseService::__callStatic('session', [])
+ 9 APPPATH\Views\layouts\header.php(2): user_session_start()
+10 SYSTEMPATH\View\View.php(228): include('E:\\xampp\\htdocs\\websmk\\app\\Views\\layouts\\header.php')
+11 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+12 SYSTEMPATH\View\View.php(469): CodeIgniter\View\View->render('layouts/header', null, true)
+13 APPPATH\Views\pages\daftar-ppdb.php(1): CodeIgniter\View\View->include('layouts/header')
+14 SYSTEMPATH\View\View.php(228): include('E:\\xampp\\htdocs\\websmk\\app\\Views\\pages\\daftar-ppdb.php')
+15 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+16 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('pages/daftar-ppdb', [], true)
+17 APPPATH\Controllers\DaftarPpdb.php(185): view('pages/daftar-ppdb', [...])
+18 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\DaftarPpdb->index()
+19 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DaftarPpdb))
+20 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+21 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+INFO - 2026-12-09 16:39:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:39:24 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:39:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:39:46 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:39:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:39:47 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:39:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:39:48 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:39:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:39:59 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:40:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:40:00 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:40:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:40:00 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:40:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:40:02 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:40:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:40:03 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:40:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:40:03 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:40:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:40:03 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:40:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:40:04 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:40:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:40:04 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:40:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:40:05 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:40:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:40:05 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:40:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:40:06 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:40:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:40:07 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:40:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:40:07 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:40:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:40:07 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:40:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:40:07 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:40:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:40:08 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:40:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:40:09 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:40:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:40:09 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:40:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:40:09 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:40:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:40:09 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:40:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:40:10 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:40:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:40:10 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:40:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:40:10 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:40:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:40:11 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:40:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:40:11 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:40:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:40:11 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+CRITICAL - 2026-12-09 16:40:11 --> Error: Call to undefined function server_mask()
+in APPPATH\Views\admin\server.php on line 17.
+ 1 SYSTEMPATH\View\View.php(228): include()
+ 2 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 3 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('admin/server', [], true)
+ 4 APPPATH\Controllers\Admin\Server.php(386): view('admin/server', [...])
+ 5 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Admin\Server->index()
+ 6 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Server))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+INFO - 2026-12-09 16:40:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:40:11 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:40:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:40:17 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:40:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:40:17 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:40:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:40:18 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+CRITICAL - 2026-12-09 16:40:18 --> Error: Call to undefined function server_mask()
+in APPPATH\Views\admin\server.php on line 17.
+ 1 SYSTEMPATH\View\View.php(228): include()
+ 2 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 3 SYSTEMPATH\Common.php(1178): CodeIgniter\View\View->render('admin/server', [], true)
+ 4 APPPATH\Controllers\Admin\Server.php(386): view('admin/server', [...])
+ 5 SYSTEMPATH\CodeIgniter.php(943): App\Controllers\Admin\Server->index()
+ 6 SYSTEMPATH\CodeIgniter.php(503): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Server))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+INFO - 2026-12-09 16:41:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:41:04 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:41:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:41:04 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:41:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:41:05 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:41:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:41:36 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
+INFO - 2026-12-09 16:41:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-09 16:41:43 --> Session: Sessions is enabled, and one exists. Please don't $session->start();
