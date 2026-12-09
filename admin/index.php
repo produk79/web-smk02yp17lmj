@@ -13,16 +13,16 @@ $statistik = [
     ['label' => 'Galeri', 'jumlah' => count(konten_galeri()), 'warna' => 'teal', 'link' => 'galeri.php'],
     ['label' => 'Prestasi', 'jumlah' => count(konten_prestasi()), 'warna' => 'biru', 'link' => 'prestasi.php'],
     ['label' => 'Sarana', 'jumlah' => count(konten_sarana()), 'warna' => 'hijau', 'link' => 'sarana.php'],
-    ['label' => 'Jurusan', 'jumlah' => count(konten_jurusan()), 'warna' => 'amber', 'link' => admin_boleh(['administrator', 'tu']) ? 'jurusan.php' : ''],
-    ['label' => 'Pendaftar PPDB', 'jumlah' => jumlah_pendaftar(), 'warna' => 'merah', 'link' => admin_boleh(['administrator', 'tu']) ? 'pendaftar.php' : ''],
-    ['label' => 'Pesan Kontak', 'jumlah' => jumlah_pesan(), 'warna' => 'teal', 'link' => admin_boleh(['administrator', 'tu']) ? 'pesan.php' : ''],
-    ['label' => 'Pengunjung', 'jumlah' => lacak_ringkasan()['unik'], 'warna' => 'ungu', 'link' => admin_boleh(['administrator']) ? 'pengunjung.php' : ''],
+    ['label' => 'Jurusan', 'jumlah' => count(konten_jurusan()), 'warna' => 'amber', 'link' => admin_boleh([], 'jurusan') ? 'jurusan.php' : ''],
+    ['label' => 'Pendaftar PPDB', 'jumlah' => jumlah_pendaftar(), 'warna' => 'merah', 'link' => admin_boleh([], 'pendaftar') ? 'pendaftar.php' : ''],
+    ['label' => 'Pesan Kontak', 'jumlah' => jumlah_pesan(), 'warna' => 'teal', 'link' => admin_boleh([], 'pesan') ? 'pesan.php' : ''],
+    ['label' => 'Pengunjung', 'jumlah' => lacak_ringkasan()['unik'], 'warna' => 'ungu', 'link' => admin_boleh([], 'pengunjung') ? 'pengunjung.php' : ''],
 ];
 
 admin_header('Dashboard', 'dashboard');
 ?>
 
-<?php if (admin_boleh(['administrator', 'tu'])): ?>
+<?php if (user_role() === 'administrator'): ?>
 <div class="admin-card admin-card-acak">
     <div>
         <h2>Isi Semua Konten Secara Acak</h2>
@@ -78,7 +78,9 @@ admin_header('Dashboard', 'dashboard');
             ['API Eksternal', 'Konfigurasi API key sumber eksternal', 'api-eksternal.php', ['administrator']],
         ];
         foreach ($menuKelola as $m):
-            if (!admin_boleh($m[3])) continue;
+            $fiturKartu = preg_replace('/\.php.*$/', '', $m[2]);
+            if ($fiturKartu === 'artikel') $fiturKartu = (strpos($m[2], 'pengumuman') !== false ? 'pengumuman' : 'berita');
+            if (!admin_boleh($m[3], $fiturKartu)) continue;
         ?>
             <a href="<?= e(base_path('/admin/' . $m[2])) ?>" class="admin-menu-item">
                 <strong><?= e($m[0]) ?></strong>

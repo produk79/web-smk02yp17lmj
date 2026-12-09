@@ -13,6 +13,23 @@ $jurusanList = get_jurusan();
 $prestasiList = get_prestasi();
 $mitraList = get_mitra();
 $stats = get_stats();
+$heroSlides = array_values(array_filter(array_map(function ($g) {
+    $image = trim((string)($g['image'] ?? $g['gambar'] ?? ''));
+    if ($image === '') return null;
+    return [
+        'image' => $image,
+        'title' => trim((string)($g['title'] ?? $g['judul'] ?? 'Kegiatan sekolah')),
+    ];
+}, array_slice(get_galeri('semua'), 0, 8))));
+$heroSlidesDb = konten_hero_slides();
+if ($heroSlidesDb) $heroSlides = array_map(fn($s) => ['image' => $s['image'], 'title' => $s['title'], 'caption' => $s['caption'] ?? ''], $heroSlidesDb);
+if (!$heroSlides) {
+    $heroSlides = [
+        ['image' => 'hero-campus.jpg', 'title' => 'Kampus SMK Cendekia Nusantara', 'caption' => 'Lingkungan belajar yang nyaman dan modern.'],
+        ['image' => 'gedung.jpg', 'title' => 'Gedung sekolah', 'caption' => 'Fasilitas pendidikan untuk masa depan siswa.'],
+        ['image' => 'lab-komputer.jpg', 'title' => 'Laboratorium berstandar industri', 'caption' => 'Belajar melalui praktik dan teknologi.'],
+    ];
+}
 $profilSekolah = konten_profil();
 $ppdbInfo = konten_ppdb();
 $ppdbTutup = strtotime($ppdbInfo['tanggal_tutup'] . ' ' . $ppdbInfo['jam_tutup']);
@@ -24,7 +41,22 @@ include __DIR__ . '/includes/header.php';
 
 <!-- ===== HERO ===== -->
 <section class="hero">
-    <div class="hero-bg" style="background-image:url('<?= asset('img/hero-campus.jpg') ?>')"></div>
+    <div class="hero-slider" data-hero-slider data-interval="6000" aria-label="Foto unggulan sekolah">
+        <?php foreach ($heroSlides as $i => $slide): ?>
+            <div class="hero-bg hero-slide <?= $i === 0 ? 'is-active' : '' ?>"
+                 style="background-image:url('<?= e(img_url($slide['image'])) ?>')"
+                 role="img" aria-label="<?= e($slide['title']) ?>" data-caption="<?= e($slide['caption'] ?? '') ?>"></div>
+        <?php endforeach; ?>
+        <?php if (count($heroSlides) > 1): ?>
+            <button type="button" class="hero-slider-control hero-slider-prev" data-hero-prev aria-label="Foto sebelumnya">&#10094;</button>
+            <button type="button" class="hero-slider-control hero-slider-next" data-hero-next aria-label="Foto berikutnya">&#10095;</button>
+            <div class="hero-slider-dots" role="tablist" aria-label="Pilih foto">
+                <?php foreach ($heroSlides as $i => $slide): ?>
+                    <button type="button" class="hero-slider-dot <?= $i === 0 ? 'is-active' : '' ?>" data-hero-dot="<?= (int)$i ?>" role="tab" aria-label="Foto <?= (int)$i + 1 ?>" aria-selected="<?= $i === 0 ? 'true' : 'false' ?>"></button>
+                <?php endforeach; ?>
+            </div>
+        <?php endif; ?>
+    </div>
     <div class="hero-overlay"></div>
     <div class="container hero-inner">
         <span class="hero-badge">
@@ -41,9 +73,10 @@ include __DIR__ . '/includes/header.php';
             </a>
             <a href="<?= url_pages('galeri.php') ?>" class="btn btn-outline-light btn-lg">Jelajahi Kampus</a>
         </div>
+        <?php if (!empty($heroSlides[0]['caption'])): ?><p class="hero-slide-caption"><?= e($heroSlides[0]['caption']) ?></p><?php endif; ?>
     </div>
 
-    <!-- Statistik -->
+    <!-- Statistik: kolom terpisah agar tidak menempel ke teks maupun viewport -->
     <div class="container hero-stats-wrap">
         <div class="hero-stats">
             <?php foreach ($stats as $s): ?>
@@ -54,6 +87,7 @@ include __DIR__ . '/includes/header.php';
             <?php endforeach; ?>
         </div>
     </div>
+
 </section>
 
 <!-- ===== PENGHITUNG MUNDUR PPDB ===== -->

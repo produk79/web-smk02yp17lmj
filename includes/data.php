@@ -332,6 +332,27 @@ function pendaftar_set_status_bayar($no, $status) {
     return ['affected' => $ketemu ? 1 : 0];
 }
 
+function pendaftar_set_pembayaran($no, $status, $nominal, $tanggal, $catatan = '') {
+    $nominal = max(0, (int)$nominal);
+    if (turso_enabled()) {
+        try { turso_exec('ALTER TABLE pendaftar ADD COLUMN payment_nominal INTEGER DEFAULT 0'); } catch (Throwable $e) {}
+        try { turso_exec('ALTER TABLE pendaftar ADD COLUMN payment_date TEXT'); } catch (Throwable $e) {}
+        try { turso_exec('ALTER TABLE pendaftar ADD COLUMN payment_note TEXT'); } catch (Throwable $e) {}
+        return turso_exec('UPDATE pendaftar SET status_bayar = ?, payment_nominal = ?, payment_date = ?, payment_note = ? WHERE no_pendaftaran = ?', [$status, $nominal, $tanggal, $catatan, $no]);
+    }
+    $log = pendaftar_log_file(); if (!file_exists($log)) return ['affected' => 0];
+    $lines = file($log, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES); $ketemu = false;
+    for ($i = count($lines) - 1; $i >= 0; $i--) {
+        $d = json_decode($lines[$i], true);
+        if (is_array($d) && ($d['no_pendaftaran'] ?? '') === $no) {
+            $d['status_bayar'] = $status; $d['payment_nominal'] = $nominal; $d['payment_date'] = $tanggal; $d['payment_note'] = $catatan;
+            $lines[$i] = json_encode($d, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); $ketemu = true; break;
+        }
+    }
+    if ($ketemu) @file_put_contents($log, implode("\n", $lines) . "\n", LOCK_EX);
+    return ['affected' => $ketemu ? 1 : 0];
+}
+
 function jumlah_pendaftar() {
     if (turso_enabled()) {
         $rows = turso_query('SELECT COUNT(*) AS jml FROM pendaftar');

@@ -43,8 +43,14 @@ define('PPDB_JAM_TUTUP', '23:59:59');                  // batas akhir (jam lokal
 //   <?php
 //   define('TURSO_URL', 'https://db-sekolah-organda.turso.io');
 //   define('TURSO_TOKEN', 'token-rahasia-anda');
+// Konfigurasi runtime dari panel admin. Fallback ini dipakai pada hosting yang
+// mengunci config.local.php, tetapi masih mengizinkan folder data ditulis PHP.
+$configRuntime = __DIR__ . '/data/turso-config.php';
+if (is_file($configRuntime)) {
+    include $configRuntime;
+}
 $configLocal = __DIR__ . '/config.local.php';
-if (file_exists($configLocal)) {
+if (file_exists($configLocal) && (!defined('TURSO_URL') || !defined('TURSO_TOKEN'))) {
     include $configLocal;
 }
 

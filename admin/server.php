@@ -256,6 +256,61 @@ function server_mask($teks) {
     return substr($teks, 0, 6) . '…' . substr($teks, -4);
 }
 
+/**
+ * Simpan kredensial tanpa bergantung pada satu lokasi saja. Beberapa hosting
+ * membuat root website read-only, tetapi memberikan izin tulis pada data/.
+ * Menulis atomik mencegah file konfigurasi menjadi setengah isi saat request
+ * terputus.
+ */
+function server_tulis_konfigurasi($isi) {
+    $root = dirname(__DIR__);
+    $targets = [
+        ['path' => $root . '/config.local.php', 'label' => 'config.local.php'],
+        ['path' => $root . '/data/turso-config.php', 'label' => 'data/turso-config.php'],
+    ];
+    $alasan = [];
+    foreach ($targets as $target) {
+        $path = $target['path'];
+        $dir = dirname($path);
+        if (!is_dir($dir) || !is_writable($dir)) {
+            $alasan[] = $target['label'] . ': folder tidak writable';
+            continue;
+        }
+        if (is_file($path) && !is_writable($path)) {
+            @chmod($path, 0660);
+        }
+        // Jika folder tidak mengizinkan rename tetapi file lama writable,
+        // tulis langsung ke file tersebut sebagai jalur kompatibilitas.
+        if (is_file($path) && is_writable($path)) {
+            $direct = @file_put_contents($path, $isi, LOCK_EX);
+            if ($direct !== false && $direct === strlen($isi)) {
+                @chmod($path, 0600);
+                return ['path' => $path, 'label' => $target['label'], 'fallback' => $target['label'] !== 'config.local.php'];
+            }
+        }
+        $tmp = @tempnam($dir, '.config-');
+        if ($tmp === false) {
+            $alasan[] = $target['label'] . ': tidak bisa membuat file sementara';
+            continue;
+        }
+        $written = @file_put_contents($tmp, $isi, LOCK_EX);
+        if ($written === false || $written !== strlen($isi)) {
+            @unlink($tmp);
+            $detail = error_get_last();
+            $alasan[] = $target['label'] . ': ' . ($detail['message'] ?? 'gagal menulis');
+            continue;
+        }
+        @chmod($tmp, 0600);
+        if (@rename($tmp, $path)) {
+            @chmod($path, 0600);
+            return ['path' => $path, 'label' => $target['label'], 'fallback' => $target['label'] !== 'config.local.php'];
+        }
+        @unlink($tmp);
+        $alasan[] = $target['label'] . ': gagal mengganti file konfigurasi';
+    }
+    return ['error' => implode('; ', $alasan)];
+}
+
 $pesan = '';
 $pesanTipe = 'sukses';
 $hasilTes = null;
@@ -288,8 +343,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                  . "// JANGAN unggah file ini ke repositori publik.\n"
                  . "define('TURSO_URL', " . var_export($url, true) . ");\n"
                  . "define('TURSO_TOKEN', " . var_export($token, true) . ");\n";
-            if (@file_put_contents(dirname(__DIR__) . '/config.local.php', $isi, LOCK_EX) === false) {
-                $pesan = 'Gagal menulis config.local.php. Periksa izin tulis folder website.';
+            $simpanConfig = server_tulis_konfigurasi($isi);
+            if (isset($simpanConfig['error'])) {
+                $pesan = 'Koneksi berhasil, tetapi kredensial belum dapat disimpan. ' . $simpanConfig['error'] . '. Beri izin tulis pada config.local.php atau folder data/. Jika memakai hosting terkelola, gunakan environment variable TURSO_URL dan TURSO_TOKEN.';
                 $pesanTipe = 'gagal';
             } else {
                 list($ok, $gagal) = server_init_schema($url, $token);
@@ -302,7 +358,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $gagal[] = 'Impor data awal: ' . $e->getMessage();
                     }
                 }
-                $pesan = 'Berhasil! Website sekarang TERHUBUNG ke database Turso. Tabel dibuat: ' . $ok . '.';
+                $pesan = 'Berhasil! Website sekarang TERHUBUNG ke database Turso. Tabel dibuat: ' . $ok . '. Kredensial disimpan di ' . $simpanConfig['label'] . '.';
                 if (is_array($impor)) {
                     $pesan .= ' Data website diimpor: ' . $impor[1] . ' baris (' . $impor[0] . ' tabel terisi).';
                 } elseif ($impor === null) {
@@ -319,6 +375,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $configLocalAda = file_exists(dirname(__DIR__) . '/config.local.php');
+$configRuntimeAda = file_exists(dirname(__DIR__) . '/data/turso-config.php');
+$rootWritable = is_writable(dirname(__DIR__));
+$dataWritable = is_writable(dirname(__DIR__) . '/data');
 
 admin_header('Pengaturan Server', 'server');
 ?>
@@ -337,7 +396,8 @@ admin_header('Pengaturan Server', 'server');
             <tr><th>Mode</th><td><?= DEMO_MODE ? 'Demo (data disimpan lokal di folder data/)' : '✅ Terhubung ke database Turso' ?></td></tr>
             <tr><th>Database Key (URL)</th><td><code><?= e(TURSO_URL !== '' ? turso_url_normal(TURSO_URL) : '—') ?></code></td></tr>
             <tr><th>Token Key (password)</th><td><code><?= e(server_mask(TURSO_TOKEN)) ?></code></td></tr>
-            <tr><th>File config.local.php</th><td><?= $configLocalAda ? 'Ada' : 'Belum ada (mode demo aktif)' ?></td></tr>
+            <tr><th>File konfigurasi</th><td><?= $configLocalAda ? 'config.local.php tersedia' : ($configRuntimeAda ? 'data/turso-config.php (fallback hosting)' : 'Belum ada (mode demo aktif)') ?></td></tr>
+            <tr><th>Izin tulis</th><td>Website: <?= $rootWritable ? '✅' : '❌' ?> &nbsp; Folder data: <?= $dataWritable ? '✅' : '❌' ?></td></tr>
         </tbody>
     </table>
 </div>

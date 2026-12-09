@@ -149,8 +149,17 @@ admin_header('Kelola ' . $label, $kategori);
 
                 <div class="admin-field">
                     <label for="konten">Isi Lengkap (HTML diperbolehkan) <span class="wajib">*</span></label>
-                    <textarea id="konten" name="konten" rows="14" required
-                              placeholder="<p>Paragraf pembuka...</p><p>Paragraf isi...</p>"><?= e($item['content']) ?></textarea>
+                    <div class="rich-editor" data-rich-editor>
+                        <div class="rich-toolbar" role="toolbar" aria-label="Pemformatan konten">
+                            <button type="button" data-cmd="bold"><strong>B</strong></button><button type="button" data-cmd="italic"><em>I</em></button><button type="button" data-cmd="underline"><u>U</u></button>
+                            <button type="button" data-cmd="justifyLeft">Kiri</button><button type="button" data-cmd="justifyCenter">Tengah</button><button type="button" data-cmd="justifyRight">Kanan</button>
+                            <button type="button" data-cmd="insertUnorderedList">• List</button><button type="button" data-cmd="insertOrderedList">1. List</button>
+                            <select data-format="fontSize" aria-label="Ukuran font"><option value="3">Ukuran</option><option value="2">Kecil</option><option value="3">Normal</option><option value="5">Besar</option><option value="7">Sangat besar</option></select>
+                            <button type="button" data-cmd="formatBlock" data-value="h2">Judul</button><button type="button" data-cmd="formatBlock" data-value="p">Paragraf</button><button type="button" data-cmd="uppercase">UPPERCASE</button><button type="button" data-cmd="removeFormat">Bersihkan</button>
+                        </div>
+                        <div class="rich-content" contenteditable="true" data-editor-content><?= $item['content'] ?></div>
+                        <textarea id="konten" name="konten" required hidden><?= e($item['content']) ?></textarea>
+                    </div>
                 </div>
 
                 <div class="admin-form-aksi">

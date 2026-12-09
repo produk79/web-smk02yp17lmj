@@ -44,6 +44,28 @@
     }
 
     onReady(function () {
+        /* ---- Sidebar responsif dan submenu ---- */
+        var adminBody = document.body;
+        var menuToggle = document.querySelector('[data-admin-menu-toggle]');
+        var menuClose = document.querySelector('[data-admin-menu-close]');
+        function setAdminMenu(open) {
+            adminBody.classList.toggle('admin-menu-open', open);
+            if (menuToggle) menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        if (menuToggle) menuToggle.addEventListener('click', function () { setAdminMenu(!adminBody.classList.contains('admin-menu-open')); });
+        if (menuClose) menuClose.addEventListener('click', function () { setAdminMenu(false); });
+        document.querySelectorAll('[data-admin-submenu-toggle]').forEach(function (button) {
+            button.addEventListener('click', function () {
+                var group = button.closest('.admin-nav-grup');
+                if (!group) return;
+                var open = group.classList.toggle('is-open');
+                button.setAttribute('aria-expanded', open ? 'true' : 'false');
+            });
+        });
+        document.querySelectorAll('.admin-nav a').forEach(function (link) {
+            link.addEventListener('click', function () { if (window.innerWidth <= 900) setAdminMenu(false); });
+        });
+
         /* ---- Modal tambah/edit: dibuka otomatis oleh server ---- */
         var formModal = document.querySelector('.admin-modal-overlay[data-auto-open]');
         if (formModal) {
@@ -64,6 +86,22 @@
             });
         });
 
+        // Tombol aksi dibuat melalui event delegation agar tetap bekerja bila
+        // tabel/modal diperbarui oleh browser atau plugin tanpa reload penuh.
+        document.addEventListener('click', function (ev) {
+            var btn = ev.target.closest ? ev.target.closest('[data-hapus]') : null;
+            if (!btn || !hapusForm || btn.closest('#adminHapusModal')) return;
+            ev.preventDefault();
+            hapusForm.setAttribute('action', btn.getAttribute('data-url') || '');
+            if (hapusId) hapusId.value = btn.getAttribute('data-id') || '';
+            if (hapusMode) hapusMode.value = btn.getAttribute('data-mode') || 'hapus';
+            if (hapusPesan) {
+                var labelDelegated = btn.getAttribute('data-label') || 'data ini';
+                hapusPesan.textContent = 'Yakin ingin menghapus ' + labelDelegated + '? Tindakan ini tidak bisa dibatalkan.';
+            }
+            openModal(hapusModal);
+        });
+
         /* ---- Modal konfirmasi hapus ---- */
         var hapusModal = document.getElementById('adminHapusModal');
         if (hapusModal) {
@@ -71,21 +109,6 @@
             var hapusId = hapusForm ? hapusForm.querySelector('input[name="id"]') : null;
             var hapusMode = hapusForm ? hapusForm.querySelector('input[name="mode"]') : null;
             var hapusPesan = document.getElementById('adminHapusPesan');
-
-            document.querySelectorAll('[data-hapus]').forEach(function (btn) {
-                btn.addEventListener('click', function () {
-                    if (!hapusForm) return;
-                    hapusForm.setAttribute('action', btn.getAttribute('data-url') || '');
-                    if (hapusId) hapusId.value = btn.getAttribute('data-id') || '';
-                    if (hapusMode) hapusMode.value = btn.getAttribute('data-mode') || 'hapus';
-                    if (hapusPesan) {
-                        var label = btn.getAttribute('data-label') || 'data ini';
-                        hapusPesan.textContent = 'Yakin ingin menghapus ' + label +
-                            '? Tindakan ini tidak bisa dibatalkan.';
-                    }
-                    openModal(hapusModal);
-                });
-            });
 
             hapusModal.querySelectorAll('[data-hapus-batal]').forEach(function (btn) {
                 btn.addEventListener('click', function () { closeModal(hapusModal); });
@@ -120,6 +143,30 @@
             var closer = open.querySelector('[data-modal-close], [data-hapus-batal]');
             if (closer) closer.click();
             else closeModal(open);
+        });
+
+        document.querySelectorAll('[data-rich-editor]').forEach(function (editor) {
+            var area = editor.querySelector('[data-editor-content]');
+            var hidden = editor.querySelector('textarea');
+            if (!area || !hidden) return;
+            editor.querySelectorAll('[data-cmd]').forEach(function (button) {
+                button.addEventListener('click', function () {
+                    area.focus();
+                    var cmd = button.dataset.cmd;
+                    if (cmd === 'uppercase') {
+                        var selection = window.getSelection();
+                        document.execCommand('insertText', false, selection ? selection.toString().toUpperCase() : '');
+                    } else if (cmd === 'formatBlock') document.execCommand(cmd, false, button.dataset.value || 'p');
+                    else document.execCommand(cmd, false, null);
+                    hidden.value = area.innerHTML;
+                });
+            });
+            editor.querySelectorAll('[data-format]').forEach(function (select) {
+                select.addEventListener('change', function () { area.focus(); document.execCommand(select.dataset.format, false, select.value); hidden.value = area.innerHTML; });
+            });
+            area.addEventListener('input', function () { hidden.value = area.innerHTML; });
+            var form = area.closest('form');
+            if (form) form.addEventListener('submit', function () { hidden.value = area.innerHTML; });
         });
     });
 })();

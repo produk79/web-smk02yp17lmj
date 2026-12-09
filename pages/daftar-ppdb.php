@@ -208,6 +208,7 @@ include __DIR__ . '/../includes/header.php';
                 <div class="daftar-barcode">
                     <svg id="barcodePpdb"></svg>
                 </div>
+                <div class="daftar-qrcode" id="qrcodePpdb" aria-label="QR code nomor pendaftaran"></div>
                 <p class="daftar-catatan">
                     <strong>Simpan nomor pendaftaran di atas.</strong><br>
                     Akun calon siswa telah dibuat — login dengan username <strong><?= e($old['username'] ?? '') ?></strong> atau email <strong><?= e($old['email'] ?? '') ?></strong>.
@@ -220,10 +221,18 @@ include __DIR__ . '/../includes/header.php';
                     <button onclick="window.print()" class="btn btn-outline">Cetak Bukti</button>
                 </div>
                 <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+                <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
                 <script>
                 try {
-                    JsBarcode('#barcodePpdb', <?= json_encode($sukses['no']) ?>, { format: 'CODE128', width: 2, height: 64, displayValue: false, margin: 0 });
+                    var barcodeValue = <?= json_encode($sukses['no']) ?>;
+                    if (typeof JsBarcode === 'function') {
+                        JsBarcode('#barcodePpdb', barcodeValue, { format: 'CODE128', width: 2, height: 64, displayValue: false, margin: 0 });
+                    } else {
+                        var svg = document.getElementById('barcodePpdb'); svg.setAttribute('viewBox', '0 0 360 70');
+                        var x = 4; for (var i = 0; i < barcodeValue.length * 8; i++) { var code = barcodeValue.charCodeAt(i % barcodeValue.length); var w = ((code + i) % 3) + 1; var bar = document.createElementNS('http://www.w3.org/2000/svg', 'rect'); bar.setAttribute('x', x); bar.setAttribute('y', 4); bar.setAttribute('width', w); bar.setAttribute('height', 62); bar.setAttribute('fill', '#0a2e5c'); svg.appendChild(bar); x += w + (((code + i) % 2) + 1); if (x > 356) break; }
+                    }
                 } catch (e) { /* barcode gagal dimuat — nomor tetap tercetak di atas */ }
+                try { new QRCode(document.getElementById('qrcodePpdb'), { text: <?= json_encode($sukses['no']) ?>, width: 132, height: 132, correctLevel: QRCode.CorrectLevel.M }); } catch (e) {}
                 </script>
             </div>
         <?php else: ?>
@@ -245,7 +254,7 @@ include __DIR__ . '/../includes/header.php';
                 <p>Isi data dengan lengkap dan benar. Kolom bertanda <span class="wajib">*</span> wajib diisi. Data lain dapat dilengkapi kemudian melalui akun siswa setelah dinyatakan diterima.</p>
             </div>
 
-            <form method="post" action="<?= url_pages('daftar-ppdb.php') ?>" enctype="multipart/form-data" class="form-ppdb" novalidate>
+            <form method="post" action="<?= url_pages('daftar-ppdb.php') ?>" enctype="multipart/form-data" class="form-ppdb" id="formPpdb" novalidate>
                 <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
                 <input type="text" name="website" value="" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
 
@@ -306,27 +315,24 @@ include __DIR__ . '/../includes/header.php';
                 <!-- ===== 2. ALAMAT LENGKAP ===== -->
                 <fieldset class="form-section">
                     <legend><span class="form-sec-no">2</span> Alamat Lengkap</legend>
+                    <p class="form-hint">Wilayah dapat dicari dengan mengetik beberapa huruf. Pilihan kota, kecamatan, dan kelurahan mengikuti wilayah sebelumnya.</p>
                     <div class="form-grid">
                         <div class="form-group">
                             <label for="provinsi">Provinsi <span class="wajib">*</span></label>
-                            <select id="provinsi" name="provinsi" required>
-                                <option value="">— Pilih Provinsi —</option>
-                                <?php foreach ($provinsiList as $prov): ?>
-                                    <option value="<?= e($prov) ?>" <?= ($old['provinsi'] ?? '') === $prov ? 'selected' : '' ?>><?= e($prov) ?></option>
-                                <?php endforeach; ?>
-                            </select>
+                            <input type="text" id="provinsi" name="provinsi" list="provinsiOptions" required maxlength="60" value="<?= e($old['provinsi'] ?? '') ?>" placeholder="Ketik untuk mencari provinsi">
+                            <datalist id="provinsiOptions"><?php foreach ($provinsiList as $prov): ?><option value="<?= e($prov) ?>"></option><?php endforeach; ?></datalist>
                         </div>
                         <div class="form-group">
                             <label for="kab_kota">Kabupaten/Kota <span class="wajib">*</span></label>
-                            <input type="text" id="kab_kota" name="kab_kota" required maxlength="60" value="<?= e($old['kab_kota'] ?? '') ?>" placeholder="Contoh: Kota Malang">
+                            <input type="text" id="kab_kota" name="kab_kota" list="kab_kotaOptions" required maxlength="60" value="<?= e($old['kab_kota'] ?? '') ?>" placeholder="Cari kabupaten/kota">
                         </div>
                         <div class="form-group">
                             <label for="kecamatan">Kecamatan <span class="wajib">*</span></label>
-                            <input type="text" id="kecamatan" name="kecamatan" required maxlength="60" value="<?= e($old['kecamatan'] ?? '') ?>" placeholder="Contoh: Lowokwaru">
+                            <input type="text" id="kecamatan" name="kecamatan" list="kecamatanOptions" required maxlength="60" value="<?= e($old['kecamatan'] ?? '') ?>" placeholder="Cari kecamatan">
                         </div>
                         <div class="form-group">
                             <label for="kelurahan">Kelurahan/Desa <span class="wajib">*</span></label>
-                            <input type="text" id="kelurahan" name="kelurahan" required maxlength="60" value="<?= e($old['kelurahan'] ?? '') ?>" placeholder="Contoh: Ketawanggede">
+                            <input type="text" id="kelurahan" name="kelurahan" list="kelurahanOptions" required maxlength="60" value="<?= e($old['kelurahan'] ?? '') ?>" placeholder="Cari kelurahan/desa">
                         </div>
                         <div class="form-group">
                             <label for="rt_rw">RT / RW <span class="wajib">*</span></label>
@@ -422,12 +428,14 @@ include __DIR__ . '/../includes/header.php';
                         </div>
                         <div class="form-group">
                             <label for="jurusan_2">Kompetensi Keahlian Pilihan 2</label>
-                            <select id="jurusan_2" name="jurusan_2">
+                            <select id="jurusan_2" name="jurusan_2" disabled aria-describedby="jurusan2Help">
                                 <option value="">— Pilih Jurusan (opsional) —</option>
                                 <?php foreach ($jurusanList as $j): ?>
                                     <option value="<?= e($j['slug']) ?>" <?= ($old['jurusan_2'] ?? '') === $j['slug'] ? 'selected' : '' ?>><?= e($j['short_name'] . ' — ' . $j['name']) ?></option>
                                 <?php endforeach; ?>
                             </select>
+                            <small class="form-hint" id="jurusan2Help">Pilih pilihan 1 terlebih dahulu. Pilihan 2 tidak boleh sama dengan pilihan 1.</small>
+                            <div class="form-inline-error" id="jurusanError" role="alert" aria-live="polite"></div>
                         </div>
                     </div>
                 </fieldset>
@@ -456,7 +464,7 @@ include __DIR__ . '/../includes/header.php';
                     </label>
                 </div>
 
-                <button type="submit" class="btn btn-accent btn-lg form-ppdb-submit">
+                <button type="submit" class="btn btn-accent btn-lg form-ppdb-submit" id="submitPpdb" disabled>
                     Kirim Pendaftaran
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M2 21 23 12 2 3v7l15 2-15 2v7Z"/></svg>
                 </button>
@@ -465,4 +473,6 @@ include __DIR__ . '/../includes/header.php';
     </div>
 </section>
 
+<script src="<?= asset('js/wilayah.js') ?>"></script>
+<script>initWilayah(<?= json_encode(daftar_wilayah(), JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES) ?>, {city:'kab_kota'});</script>
 <?php include __DIR__ . '/../includes/footer.php';

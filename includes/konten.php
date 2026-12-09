@@ -61,6 +61,14 @@ function &konten_muat() {
                 $data['sekolah'] = sekolah_default_data();
                 $ubah = true;
             }
+            if (!isset($data['hero_slides'])) {
+                $data['hero_slides'] = [
+                    ['id'=>1,'title'=>'Kampus SMK Cendekia Nusantara','image'=>'hero-campus.jpg','caption'=>'Lingkungan belajar yang nyaman dan modern.','urutan'=>1,'aktif'=>1],
+                    ['id'=>2,'title'=>'Gedung sekolah','image'=>'gedung.jpg','caption'=>'Fasilitas pendidikan untuk masa depan siswa.','urutan'=>2,'aktif'=>1],
+                    ['id'=>3,'title'=>'Laboratorium berstandar industri','image'=>'lab-komputer.jpg','caption'=>'Belajar melalui praktik dan teknologi.','urutan'=>3,'aktif'=>1],
+                ];
+                $ubah = true;
+            }
             if ($ubah) konten_simpan($data);
             return $data;
         }
@@ -80,6 +88,11 @@ function &konten_muat() {
         'visi_misi'   => konten_visi_misi_default(),
         'profil'      => konten_profil_default(),
         'sambutan'    => konten_sambutan_default(),
+        'hero_slides' => [
+            ['id'=>1,'title'=>'Kampus SMK Cendekia Nusantara','image'=>'hero-campus.jpg','caption'=>'Lingkungan belajar yang nyaman dan modern.','urutan'=>1,'aktif'=>1],
+            ['id'=>2,'title'=>'Gedung sekolah','image'=>'gedung.jpg','caption'=>'Fasilitas pendidikan untuk masa depan siswa.','urutan'=>2,'aktif'=>1],
+            ['id'=>3,'title'=>'Laboratorium berstandar industri','image'=>'lab-komputer.jpg','caption'=>'Belajar melalui praktik dan teknologi.','urutan'=>3,'aktif'=>1],
+        ],
     ];
     konten_simpan($data);
     return $data;
@@ -92,6 +105,25 @@ function konten_simpan($data) {
     if (!is_dir($dir)) @mkdir($dir, 0775, true);
     @file_put_contents($file, json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT), LOCK_EX);
 }
+
+// ====================== HERO / SLIDER BERANDA ======================
+function konten_hero_slides() {
+    if (turso_enabled()) {
+        try { turso_exec("CREATE TABLE IF NOT EXISTS hero_slides (id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, image TEXT NOT NULL, caption TEXT, urutan INTEGER DEFAULT 0, aktif INTEGER DEFAULT 1, created_at TEXT DEFAULT (datetime('now')))"); } catch (Throwable $e) {}
+        return turso_query('SELECT * FROM hero_slides WHERE aktif = 1 ORDER BY urutan, id DESC');
+    }
+    $d = &konten_muat(); return array_values(array_filter($d['hero_slides'] ?? [], fn($s) => !empty($s['aktif'])));
+}
+function konten_hero_semua() {
+    if (turso_enabled()) { konten_hero_slides(); return turso_query('SELECT * FROM hero_slides ORDER BY urutan, id DESC'); }
+    return konten_muat()['hero_slides'] ?? [];
+}
+function konten_hero_simpan($data, $id = null) {
+    $item = ['title'=>trim((string)($data['title']??'')), 'image'=>trim((string)($data['image']??'')), 'caption'=>trim((string)($data['caption']??'')), 'urutan'=>(int)($data['urutan']??0), 'aktif'=>!empty($data['aktif'])?1:0];
+    if (turso_enabled()) { konten_hero_slides(); if ($id) return turso_exec('UPDATE hero_slides SET title=?, image=?, caption=?, urutan=?, aktif=? WHERE id=?', [$item['title'],$item['image'],$item['caption'],$item['urutan'],$item['aktif'],(int)$id]); return turso_exec('INSERT INTO hero_slides (title,image,caption,urutan,aktif) VALUES (?,?,?,?,?)', [$item['title'],$item['image'],$item['caption'],$item['urutan'],$item['aktif']]); }
+    $d=&konten_muat(); $item['id']=$id?(int)$id:konten_id_baru($d['hero_slides']??[]); if($id){foreach(($d['hero_slides']??[]) as $i=>$s)if((int)$s['id']===(int)$id){$d['hero_slides'][$i]=array_merge($s,$item);break;}}else{$d['hero_slides'][]=$item;} konten_simpan($d); return ['affected'=>1];
+}
+function konten_hero_hapus($id) { if(turso_enabled()){konten_hero_slides();return turso_exec('DELETE FROM hero_slides WHERE id=?',[(int)$id]);} $d=&konten_muat();$d['hero_slides']=array_values(array_filter($d['hero_slides']??[],fn($s)=>(int)$s['id']!==(int)$id));konten_simpan($d);return ['affected'=>1]; }
 
 // ====================== PEMBANTU ======================
 
@@ -760,12 +792,18 @@ function sekolah_default_data() {
     return [
         'nama'       => SITE_NAME,
         'alamat'     => SITE_ALAMAT,
+        'provinsi'   => 'Jawa Timur',
+        'kota_kab'   => 'Kota Malang',
+        'kecamatan'  => 'Lowokwaru',
+        'kelurahan'  => '',
         'telepon'    => SITE_TELP,
         'email'      => SITE_EMAIL,
         'latitude'   => defined('SITE_LATITUDE') ? SITE_LATITUDE : '',
         'longitude'  => defined('SITE_LONGITUDE') ? SITE_LONGITUDE : '',
         'maps_url'   => defined('SITE_MAPS_URL') ? SITE_MAPS_URL : '',
         'maps_embed' => defined('SITE_MAPS_EMBED') ? SITE_MAPS_EMBED : '',
+        'logo'       => asset('img/logo.svg'),
+        'favicon'    => asset('img/logo.svg'),
         'sosmed'     => $sosmed,
     ];
 }
@@ -776,9 +814,15 @@ function sekolah_pastikan_tabel() {
     $selesai = true;
     try {
         turso_exec("CREATE TABLE IF NOT EXISTS sekolah (
-            id INTEGER PRIMARY KEY, nama TEXT, alamat TEXT, telepon TEXT, email TEXT,
+            id INTEGER PRIMARY KEY, nama TEXT, alamat TEXT, provinsi TEXT, kota_kab TEXT, kecamatan TEXT, kelurahan TEXT, telepon TEXT, email TEXT,
             latitude TEXT, longitude TEXT, maps_url TEXT, maps_embed TEXT,
-            sosmed TEXT DEFAULT '[]', updated_at TEXT)");
+            logo TEXT, favicon TEXT, sosmed TEXT DEFAULT '[]', updated_at TEXT)");
+        try { turso_exec('ALTER TABLE sekolah ADD COLUMN logo TEXT'); } catch (Throwable $e) {}
+        try { turso_exec('ALTER TABLE sekolah ADD COLUMN favicon TEXT'); } catch (Throwable $e) {}
+        try { turso_exec('ALTER TABLE sekolah ADD COLUMN provinsi TEXT'); } catch (Throwable $e) {}
+        try { turso_exec('ALTER TABLE sekolah ADD COLUMN kota_kab TEXT'); } catch (Throwable $e) {}
+        try { turso_exec('ALTER TABLE sekolah ADD COLUMN kecamatan TEXT'); } catch (Throwable $e) {}
+        try { turso_exec('ALTER TABLE sekolah ADD COLUMN kelurahan TEXT'); } catch (Throwable $e) {}
     } catch (Throwable $e) {
         // Diabaikan; query berikutnya akan melaporkan error bila tabel benar-benar gagal dibuat.
     }
@@ -833,15 +877,21 @@ function sekolah_info($refresh = false) {
             $rows = sekolah_query('SELECT * FROM sekolah WHERE id = 1');
             if ($rows) {
                 $info = $rows[0];
+                $info['logo'] = $info['logo'] ?? asset('img/logo.svg');
+                $info['favicon'] = $info['favicon'] ?? asset('img/logo.svg');
+                $info['provinsi'] = $info['provinsi'] ?? '';
+                $info['kota_kab'] = $info['kota_kab'] ?? '';
+                $info['kecamatan'] = $info['kecamatan'] ?? '';
+                $info['kelurahan'] = $info['kelurahan'] ?? '';
                 $info['sosmed'] = sekolah_normal_sosmed($info['sosmed'] ?? '[]');
             } else {
                 $info = sekolah_default_data();
                 try {
                     sekolah_exec(
-                        'INSERT OR REPLACE INTO sekolah (id, nama, alamat, telepon, email, latitude, longitude, maps_url, maps_embed, sosmed, updated_at) VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
-                        [$info['nama'], $info['alamat'], $info['telepon'], $info['email'], $info['latitude'],
+                        'INSERT OR REPLACE INTO sekolah (id, nama, alamat, provinsi, kota_kab, kecamatan, kelurahan, telepon, email, latitude, longitude, maps_url, maps_embed, logo, favicon, sosmed, updated_at) VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+                        [$info['nama'], $info['alamat'], $info['provinsi'], $info['kota_kab'], $info['kecamatan'], $info['kelurahan'], $info['telepon'], $info['email'], $info['latitude'],
                          $info['longitude'], $info['maps_url'], $info['maps_embed'],
-                         json_encode($info['sosmed'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+                         $info['logo'], $info['favicon'], json_encode($info['sosmed'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
                          date('Y-m-d H:i:s')]
                     );
                 } catch (Throwable $e) { /* tetap tampilkan nilai bawaan */ }
@@ -851,6 +901,10 @@ function sekolah_info($refresh = false) {
             if (isset($d['sekolah']) && is_array($d['sekolah'])) {
                 $info = $d['sekolah'];
                 $info['sosmed'] = sekolah_normal_sosmed($info['sosmed'] ?? []);
+                $info['provinsi'] = $info['provinsi'] ?? '';
+                $info['kota_kab'] = $info['kota_kab'] ?? '';
+                $info['kecamatan'] = $info['kecamatan'] ?? '';
+                $info['kelurahan'] = $info['kelurahan'] ?? '';
             } else {
                 $info = sekolah_default_data();
                 $d['sekolah'] = $info;
@@ -866,21 +920,27 @@ function sekolah_simpan($data) {
     $info = [
         'nama'       => trim((string)($data['nama'] ?? '')),
         'alamat'     => trim((string)($data['alamat'] ?? '')),
+        'provinsi'   => trim((string)($data['provinsi'] ?? '')),
+        'kota_kab'   => trim((string)($data['kota_kab'] ?? '')),
+        'kecamatan'  => trim((string)($data['kecamatan'] ?? '')),
+        'kelurahan'  => trim((string)($data['kelurahan'] ?? '')),
         'telepon'    => trim((string)($data['telepon'] ?? '')),
         'email'      => trim((string)($data['email'] ?? '')),
         'latitude'   => trim((string)($data['latitude'] ?? '')),
         'longitude'  => trim((string)($data['longitude'] ?? '')),
         'maps_url'   => trim((string)($data['maps_url'] ?? '')),
         'maps_embed' => trim((string)($data['maps_embed'] ?? '')),
+        'logo'       => trim((string)($data['logo'] ?? asset('img/logo.svg'))),
+        'favicon'    => trim((string)($data['favicon'] ?? asset('img/logo.svg'))),
         'sosmed'     => sekolah_normal_sosmed($data['sosmed'] ?? []),
     ];
 
     if (turso_enabled()) {
         $hasil = sekolah_exec(
-            'INSERT OR REPLACE INTO sekolah (id, nama, alamat, telepon, email, latitude, longitude, maps_url, maps_embed, sosmed, updated_at) VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
-            [$info['nama'], $info['alamat'], $info['telepon'], $info['email'], $info['latitude'],
+            'INSERT OR REPLACE INTO sekolah (id, nama, alamat, provinsi, kota_kab, kecamatan, kelurahan, telepon, email, latitude, longitude, maps_url, maps_embed, logo, favicon, sosmed, updated_at) VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+            [$info['nama'], $info['alamat'], $info['provinsi'], $info['kota_kab'], $info['kecamatan'], $info['kelurahan'], $info['telepon'], $info['email'], $info['latitude'],
              $info['longitude'], $info['maps_url'], $info['maps_embed'],
-             json_encode($info['sosmed'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+             $info['logo'], $info['favicon'], json_encode($info['sosmed'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
              date('Y-m-d H:i:s')]
         );
     } else {
@@ -902,8 +962,9 @@ function sekolah_maps_url($info = null) {
     if ($lat !== '' || $lng !== '') {
         return 'https://www.google.com/maps?q=' . rawurlencode(trim($lat . ',' . $lng, ','));
     }
-    if (!empty($info['alamat'])) {
-        return 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode($info['alamat']);
+    $alamatLengkap = sekolah_alamat_lengkap($info);
+    if ($alamatLengkap !== '') {
+        return 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode($alamatLengkap);
     }
     return defined('SITE_MAPS_URL') ? SITE_MAPS_URL : '';
 }
@@ -913,9 +974,20 @@ function sekolah_maps_embed($info = null) {
     if (!empty($info['maps_embed'])) return $info['maps_embed'];
     $lat = trim((string)($info['latitude'] ?? ''));
     $lng = trim((string)($info['longitude'] ?? ''));
-    $q = ($lat !== '' || $lng !== '') ? trim($lat . ',' . $lng, ',') : (string)($info['alamat'] ?? '');
+    $q = ($lat !== '' || $lng !== '') ? trim($lat . ',' . $lng, ',') : sekolah_alamat_lengkap($info);
     if ($q === '') return '';
     return 'https://www.google.com/maps?q=' . rawurlencode($q) . '&output=embed';
+}
+
+function sekolah_alamat_lengkap($info = null) {
+    $info = $info ?: sekolah_info();
+    return implode(', ', array_filter([
+        trim((string)($info['alamat'] ?? '')),
+        trim((string)($info['kelurahan'] ?? '')),
+        trim((string)($info['kecamatan'] ?? '')),
+        trim((string)($info['kota_kab'] ?? '')),
+        trim((string)($info['provinsi'] ?? '')),
+    ]));
 }
 
 // ====================== PENGATURAN (VISI MISI, PROFIL, SAMBUTAN) ======================

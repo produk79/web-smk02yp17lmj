@@ -502,5 +502,359 @@
             "website": "https://www.gotocompany.com",
             "urutan": 8
         }
+    ],
+    "galeri": [
+        {
+            "id": 2,
+            "title": "Praktik Komputer Jurusan RPL",
+            "image": "lab-komputer.jpg",
+            "category": "fasilitas"
+        },
+        {
+            "id": 3,
+            "title": "Praktik Bengkel Otomotif",
+            "image": "bengkel.jpg",
+            "category": "fasilitas"
+        },
+        {
+            "id": 4,
+            "title": "Studio Desain DKV",
+            "image": "multimedia.jpg",
+            "category": "fasilitas"
+        },
+        {
+            "id": 5,
+            "title": "Gedung Utama Sekolah",
+            "image": "gedung.jpg",
+            "category": "fasilitas"
+        },
+        {
+            "id": 7,
+            "title": "Lomba Robotik Regional",
+            "image": "robotik.jpg",
+            "category": "lomba"
+        }
+    ],
+    "jurusan": [
+        {
+            "id": 1,
+            "name": "Rekayasa Perangkat Lunak",
+            "short_name": "RPL",
+            "slug": "rekayasa-perangkat-lunak",
+            "icon": "code",
+            "akreditasi": "A",
+            "deskripsi": "Mempelajari pengembangan aplikasi dan website, mulai dari analisis kebutuhan, desain, coding, hingga pengujian perangkat lunak.",
+            "detail": "<p>Kompetensi Keahlian Rekayasa Perangkat Lunak (RPL) mempersiapkan siswa menjadi pengembang perangkat lunak yang kompeten. Siswa mempelajari algoritma pemrograman, basis data, pengembangan web dan aplikasi mobile, serta manajemen proyek perangkat lunak.</p><p>Pembelajaran didukung laboratorium komputer modern dengan spesifikasi tinggi dan kurikulum yang diselaraskan dengan kebutuhan industri teknologi.</p>",
+            "prospek": "Software Developer, Web Developer, Mobile Developer, UI/UX Designer, Database Administrator, Wirausaha Digital",
+            "image": "lab-komputer.jpg"
+        },
+        {
+            "id": 2,
+            "name": "Teknik Komputer dan Jaringan",
+            "short_name": "TKJ",
+            "slug": "teknik-komputer-dan-jaringan",
+            "icon": "network",
+            "akreditasi": "A",
+            "deskripsi": "Mempelajari perakitan komputer, instalasi jaringan, administrasi server, dan keamanan jaringan berskala enterprise.",
+            "detail": "<p>Kompetensi Keahlian Teknik Komputer dan Jaringan (TKJ) membekali siswa kemampuan merancang, membangun, dan memelihara infrastruktur jaringan komputer. Materi meliputi perakitan PC, jaringan LAN/WAN, konfigurasi router dan switch, server Linux, hingga dasar-dasar keamanan siber.</p><p>Siswa berkesempatan mengikuti sertifikasi internasional seperti MikroTik (MTCNA) dan Cisco Networking Academy.</p>",
+            "prospek": "Network Engineer, Network Administrator, Teknisi IT, Cybersecurity Analyst, System Administrator, Wirausaha IT",
+            "image": "lab-komputer.jpg"
+        },
+        {
+            "id": 3,
+            "name": "Desain Komunikasi Visual",
+            "short_name": "DKV",
+            "slug": "desain-komunikasi-visual",
+            "icon": "design",
+            "akreditasi": "A",
+            "deskripsi": "Mempelajari desain grafis, fotografi, videografi, dan animasi untuk industri kreatif digital.",
+            "detail": "<p>Kompetensi Keahlian Desain Komunikasi Visual (DKV) mengembangkan kreativitas siswa dalam bidang desain grafis, ilustrasi digital, fotografi, videografi, dan animasi. Siswa belajar menggunakan perangkat lunak standar industri seperti Adobe Photoshop, Illustrator, dan Premiere Pro.</p><p>Hasil karya siswa rutin dipamerkan dan dilombakan di tingkat kota hingga nasional.</p>",
+            "prospek": "Desainer Grafis, Animator, Video Editor, Content Creator, Fotografer, Art Director",
+            "image": "multimedia.jpg"
+        },
+        {
+            "id": 4,
+            "name": "Teknik Kendaraan Ringan Otomotif",
+            "short_name": "TKRO",
+            "slug": "teknik-kendaraan-ringan-otomotif",
+            "icon": "car",
+            "akreditasi": "A",
+            "deskripsi": "Mempelajari perawatan dan perbaikan mesin, kelistrikan, serta sistem pemindah tenaga kendaraan ringan.",
+            "detail": "<p>Kompetensi Keahlian Teknik Kendaraan Ringan Otomotif (TKRO) membekali siswa keterampilan perawatan dan perbaikan kendaraan ringan sesuai standar industri. Bengkel praktik dilengkapi peralatan modern dan bekerja sama dengan jaringan bengkel resmi.</p><p>Siswa lulusan TKRO memiliki tingkat penyerapan kerja yang tinggi di industri otomotif nasional.</p>",
+            "prospek": "Teknisi Otomotif, Service Advisor, Mekanik Industri, Wirausaha Bengkel, Instruktur",
+            "image": "bengkel.jpg"
+        },
+        {
+            "id": 5,
+            "name": "Teknik dan Bisnis Sepeda Motor",
+            "short_name": "TBSM",
+            "slug": "teknik-dan-bisnis-sepeda-motor",
+            "icon": "motor",
+            "akreditasi": "A",
+            "deskripsi": "Mempelajari perawatan, perbaikan, dan kewirausahaan di bidang sepeda motor, bekerja sama dengan pabrikan motor ternama.",
+            "detail": "<p>Kompetensi Keahlian Teknik dan Bisnis Sepeda Motor (TBSM) memadukan keterampilan teknik perawatan sepeda motor dengan jiwa kewirausahaan. Sekolah bekerja sama dengan pabrikan motor ternama sehingga siswa berlatih menggunakan teknologi terkini.</p><p>Siswa juga belajar manajemen bengkel, pemasaran suku cadang, dan layanan pelanggan sebagai bekal membuka usaha sendiri.</p>",
+            "prospek": "Teknisi Sepeda Motor, Wirausaha Bengkel, Sparepart Specialist, Service Advisor",
+            "image": "bengkel.jpg"
+        },
+        {
+            "id": 6,
+            "name": "Akuntansi dan Keuangan Lembaga",
+            "short_name": "AKL",
+            "slug": "akuntansi-dan-keuangan-lembaga",
+            "icon": "calc",
+            "akreditasi": "A",
+            "deskripsi": "Mempelajari pembukuan, perpajakan, dan pengelolaan keuangan menggunakan aplikasi akuntansi komputer.",
+            "detail": "<p>Kompetensi Keahlian Akuntansi dan Keuangan Lembaga (AKL) membekali siswa kemampuan menyusun laporan keuangan, menghitung pajak, dan mengelola keuangan lembaga menggunakan aplikasi akuntansi komputer seperti MYOB dan Accurate.</p><p>Lulusan AKL terserap luas di perbankan, perusahaan, kantor jasa, maupun berwirausaha.</p>",
+            "prospek": "Staf Akuntansi, Admin Keuangan, Teller Bank, Auditor Junior, Wirausaha",
+            "image": "gedung.jpg"
+        }
+    ],
+    "prestasi": [
+        {
+            "id": 1,
+            "title": "Juara 1 LKS Web Technologies",
+            "student": "M. Rizky Alfarizi",
+            "event": "LKS Provinsi Jawa Timur",
+            "level": "Provinsi",
+            "year": 2026
+        },
+        {
+            "id": 2,
+            "title": "Medali Emas Olimpiade Matematika SMK",
+            "student": "Aulia Rahmawati",
+            "event": "Olimpiade Matematika SMK Nasional",
+            "level": "Nasional",
+            "year": 2026
+        },
+        {
+            "id": 3,
+            "title": "Juara 2 Robotik Line Follower",
+            "student": "Tim Robotik SMKCN",
+            "event": "Kompetisi Robotik Nasional",
+            "level": "Nasional",
+            "year": 2026
+        },
+        {
+            "id": 4,
+            "title": "Juara 1 Futsal Piala Gubernur",
+            "student": "Tim Futsal SMKCN",
+            "event": "Piala Gubernur Jawa Timur",
+            "level": "Provinsi",
+            "year": 2026
+        },
+        {
+            "id": 5,
+            "title": "Best Design Film Pendek Pelajar",
+            "student": "Dinda Ayu Lestari",
+            "event": "Festival Film Pelajar Nasional",
+            "level": "Nasional",
+            "year": 2025
+        },
+        {
+            "id": 6,
+            "title": "Juara 3 Akuntansi LKS Nasional",
+            "student": "Nadia Safitri",
+            "event": "LKS Nasional Bidang Akuntansi",
+            "level": "Nasional",
+            "year": 2025
+        }
+    ],
+    "sarana": [
+        {
+            "id": 1,
+            "ikon": "💻",
+            "nama": "6 Laboratorium Komputer",
+            "deskripsi": "Spesifikasi tinggi dengan jaringan internet fiber 500 Mbps",
+            "urutan": 1
+        },
+        {
+            "id": 2,
+            "ikon": "🔧",
+            "nama": "Bengkel Otomotif Modern",
+            "deskripsi": "Peralatan perbengkelan standar industri dan bengkel resmi",
+            "urutan": 2
+        },
+        {
+            "id": 3,
+            "ikon": "🎨",
+            "nama": "Studio Desain & Multimedia",
+            "deskripsi": "Studio foto, video, dan desain dengan perangkat standar industri",
+            "urutan": 3
+        },
+        {
+            "id": 4,
+            "ikon": "📚",
+            "nama": "Perpustakaan Digital",
+            "deskripsi": "Koleksi 12.000+ buku fisik dan akses e-library",
+            "urutan": 4
+        },
+        {
+            "id": 5,
+            "ikon": "🏟️",
+            "nama": "Lapangan Olahraga & GOR",
+            "deskripsi": "Lapangan futsal, basket, voli, dan gedung olahraga",
+            "urutan": 5
+        },
+        {
+            "id": 6,
+            "ikon": "🕌",
+            "nama": "Masjid & Tempat Ibadah",
+            "deskripsi": "Masjid sekolah dan ruang ibadah untuk pembinaan karakter",
+            "urutan": 6
+        },
+        {
+            "id": 7,
+            "ikon": "🏥",
+            "nama": "Unit Kesehatan Sekolah (UKS)",
+            "deskripsi": "Ruang UKS lengkap dengan tenaga kesehatan",
+            "urutan": 7
+        },
+        {
+            "id": 8,
+            "ikon": "🍽️",
+            "nama": "Kantin Sehat & Koperasi",
+            "deskripsi": "Kantin higienis dan koperasi siswa untuk praktik kewirausahaan",
+            "urutan": 8
+        }
+    ],
+    "ppdb": {
+        "tanggal_tutup": "2026-12-31",
+        "jam_tutup": "23:59:59",
+        "kuota": 360,
+        "info": "Gelombang 1 dibuka 12 Januari — 28 Februari 2027. Gratis biaya pendaftaran!"
+    },
+    "jenis_ppdb": [
+        {
+            "id": 1,
+            "nama": "Prestasi",
+            "ikon": "🏆",
+            "deskripsi": "Bagi calon siswa berprestasi akademik maupun non-akademik (olahraga, seni, keagamaan) minimal tingkat kota/kabupaten.",
+            "syarat": "Piagam/sertifikat prestasi minimal tingkat kota/kabupaten\nFotokopi rapor semester 1-5 dengan rata-rata minimal 85\nSurat keterangan peringkat 10 besar dari sekolah asal\nIjazah SMP/MTs atau Surat Keterangan Lulus (SKL)\nFotokopi Kartu Keluarga (KK)\nPas foto berwarna 3x4 sebanyak 4 lembar",
+            "biaya_mode": "gratis",
+            "biaya_nominal": 0,
+            "urutan": 1
+        },
+        {
+            "id": 2,
+            "nama": "Reguler",
+            "ikon": "📋",
+            "deskripsi": "Jalur utama dengan seleksi tes potensi akademik dan wawancara. Terbuka untuk seluruh lulusan SMP/MTs.",
+            "syarat": "Ijazah SMP/MTs atau Surat Keterangan Lulus (SKL) asli\nFotokopi Kartu Keluarga (KK)\nFotokopi akta kelahiran\nPas foto berwarna 3x4 sebanyak 4 lembar\nMengikuti tes potensi akademik\nMengikuti wawancara",
+            "biaya_mode": "gratis",
+            "biaya_nominal": 0,
+            "urutan": 2
+        },
+        {
+            "id": 3,
+            "nama": "Afirmasi",
+            "ikon": "🤝",
+            "deskripsi": "Bagi calon siswa dari keluarga kurang mampu (pemegang KIP/PKH) dan penyandang disabilitas.",
+            "syarat": "Fotokopi KIP/PKH atau surat keterangan tidak mampu\nFotokopi Kartu Keluarga (KK)\nIjazah SMP/MTs atau Surat Keterangan Lulus (SKL)\nPas foto berwarna 3x4 sebanyak 4 lembar\nVerifikasi berkas oleh panitia PPDB\nWawancara orang tua/wali",
+            "biaya_mode": "gratis",
+            "biaya_nominal": 0,
+            "urutan": 3
+        }
+    ],
+    "jadwal_ppdb": [
+        {
+            "id": 1,
+            "tahapan": "Pendaftaran Gelombang 1 (online)",
+            "mulai": "2027-01-12",
+            "selesai": "2027-02-28",
+            "urutan": 1
+        },
+        {
+            "id": 2,
+            "tahapan": "Verifikasi berkas",
+            "mulai": "2027-01-13",
+            "selesai": "2027-03-01",
+            "urutan": 2
+        },
+        {
+            "id": 3,
+            "tahapan": "Tes potensi akademik",
+            "mulai": "2027-03-07",
+            "selesai": "2027-03-07",
+            "urutan": 3
+        },
+        {
+            "id": 4,
+            "tahapan": "Wawancara",
+            "mulai": "2027-03-08",
+            "selesai": "2027-03-09",
+            "urutan": 4
+        },
+        {
+            "id": 5,
+            "tahapan": "Pengumuman hasil",
+            "mulai": "2027-03-14",
+            "selesai": "2027-03-14",
+            "urutan": 5
+        },
+        {
+            "id": 6,
+            "tahapan": "Daftar ulang",
+            "mulai": "2027-03-15",
+            "selesai": "2027-03-20",
+            "urutan": 6
+        }
+    ],
+    "sekolah": {
+        "nama": "SMK Cendekia Nusantara",
+        "alamat": "Jl. Pendidikan No. 1, Kec. Lowokwaru, Kota Malang, Jawa Timur 65141",
+        "telepon": "(0341) 551-234",
+        "email": "info@smkcendekia.sch.id",
+        "latitude": "-7.9666",
+        "longitude": "112.6326",
+        "maps_url": "https://maps.google.com/?q=SMK+Cendekia+Nusantara+Malang",
+        "maps_embed": "https://www.google.com/maps?q=SMK+Cendekia+Nusantara+Malang&output=embed",
+        "sosmed": [
+            {
+                "nama": "Instagram",
+                "url": "https://instagram.com/smkcendekianusantara",
+                "ikon": "instagram"
+            },
+            {
+                "nama": "YouTube",
+                "url": "https://youtube.com/@smkcendekianusantara",
+                "ikon": "youtube"
+            },
+            {
+                "nama": "Facebook",
+                "url": "https://facebook.com/smkcendekianusantara",
+                "ikon": "facebook"
+            },
+            {
+                "nama": "TikTok",
+                "url": "https://tiktok.com/@smkcendekianusantara",
+                "ikon": "tiktok"
+            }
+        ]
+    },
+    "hero_slides": [
+        {
+            "id": 1,
+            "title": "Kampus SMK Cendekia Nusantara",
+            "image": "hero-campus.jpg",
+            "caption": "Lingkungan belajar yang nyaman dan modern.",
+            "urutan": 1,
+            "aktif": 1
+        },
+        {
+            "id": 2,
+            "title": "Gedung sekolah",
+            "image": "gedung.jpg",
+            "caption": "Fasilitas pendidikan untuk masa depan siswa.",
+            "urutan": 2,
+            "aktif": 1
+        },
+        {
+            "id": 3,
+            "title": "Laboratorium berstandar industri",
+            "image": "lab-komputer.jpg",
+            "caption": "Belajar melalui praktik dan teknologi.",
+            "urutan": 3,
+            "aktif": 1
+        }
     ]
 }

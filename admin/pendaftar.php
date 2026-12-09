@@ -13,12 +13,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['mode'] ?? '') === 'status'
     } else {
         $status = (string)($_POST['status'] ?? '');
         $bayar  = (string)($_POST['status_bayar'] ?? '');
+        $nominal = (int)($_POST['payment_nominal'] ?? 0);
+        $paymentDate = trim((string)($_POST['payment_date'] ?? ''));
+        $paymentNote = trim((string)($_POST['payment_note'] ?? ''));
         if ($noStatus !== '') {
             if (in_array($status, ['pending', 'lolos', 'belum_lolos'], true)) {
                 pendaftar_set_status($noStatus, $status);
             }
             if (in_array($bayar, ['lunas', 'belum'], true)) {
-                pendaftar_set_status_bayar($noStatus, $bayar);
+                pendaftar_set_pembayaran($noStatus, $bayar, $nominal, $paymentDate, $paymentNote);
             }
             admin_flash_set('sukses', 'Status pendaftar ' . $noStatus . ' berhasil diperbarui.');
         }
@@ -71,6 +74,9 @@ if ($no !== '') {
                 <option value="belum" <?= ($detail['status_bayar'] ?? '') === 'belum' ? 'selected' : '' ?>>Belum Lunas</option>
                 <option value="lunas" <?= ($detail['status_bayar'] ?? '') === 'lunas' ? 'selected' : '' ?>>Lunas</option>
             </select>
+            <label for="payment_nominal">Nominal (Rp)</label><input type="number" min="0" step="1000" name="payment_nominal" id="payment_nominal" value="<?= (int)($detail['payment_nominal'] ?? 0) ?>">
+            <label for="payment_date">Tanggal Bayar</label><input type="date" name="payment_date" id="payment_date" value="<?= e($detail['payment_date'] ?? '') ?>">
+            <label for="payment_note">Catatan</label><input type="text" name="payment_note" id="payment_note" maxlength="160" value="<?= e($detail['payment_note'] ?? '') ?>">
             <button type="submit" class="admin-btn-primary">Simpan Status</button>
         </form>
     </div>
@@ -86,6 +92,7 @@ if ($no !== '') {
                 <tr><th>Asal Sekolah</th><td><?= e($detail['asal_sekolah'] ?? '-') ?></td></tr>
                 <tr><th>Jalur</th><td><?= e(strtoupper($detail['jalur'] ?? '-')) ?></td></tr>
                 <tr><th>Pilihan 1 / 2</th><td><?= e($detail['jurusan_1'] ?? '-') ?> / <?= e($detail['jurusan_2'] ?? '-') ?></td></tr>
+                <tr><th>Administrasi</th><td>Rp <?= e(number_format((int)($detail['payment_nominal'] ?? 0), 0, ',', '.')) ?> — <?= e($detail['payment_date'] ?? '-') ?> — <?= e($detail['payment_note'] ?? '-') ?></td></tr>
                 <tr><th>Email</th><td><?= e($detail['email'] ?? '-') ?></td></tr>
                 <tr><th>No. HP</th><td><?= e($detail['no_hp'] ?? '-') ?></td></tr>
                 <tr><th>Alamat</th><td><?= e(($detail['alamat_lengkap'] ?? '') . ', RT/RW ' . ($detail['rt_rw'] ?? '-') . ', ' . ($detail['kelurahan'] ?? '') . ', ' . ($detail['kecamatan'] ?? '') . ', ' . ($detail['kab_kota'] ?? '') . ', ' . ($detail['provinsi'] ?? '') . ' ' . ($detail['kode_pos'] ?? '')) ?></td></tr>

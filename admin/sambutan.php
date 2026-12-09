@@ -93,9 +93,31 @@ admin_header('Sambutan Kepala Sekolah', 'sambutan');
         </div>
 
         <div class="admin-field">
-            <label for="isi">Isi Sambutan (HTML diperbolehkan) <span class="wajib">*</span></label>
-            <textarea id="isi" name="isi" rows="10" required
-                      placeholder="<p>Paragraf pertama...</p><p>Paragraf kedua...</p>"><?= e($sambutan['isi']) ?></textarea>
+            <label for="isi">Isi Sambutan <span class="wajib">*</span></label>
+            <div class="rich-editor" data-rich-editor>
+                <div class="rich-toolbar" role="toolbar" aria-label="Pemformatan sambutan">
+                    <button type="button" data-cmd="bold"><strong>B</strong></button>
+                    <button type="button" data-cmd="italic"><em>I</em></button>
+                    <button type="button" data-cmd="underline"><u>U</u></button>
+                    <button type="button" data-cmd="justifyLeft">Kiri</button>
+                    <button type="button" data-cmd="justifyCenter">Tengah</button>
+                    <button type="button" data-cmd="justifyRight">Kanan</button>
+                    <button type="button" data-cmd="justifyFull">Rata penuh</button>
+                    <button type="button" data-cmd="insertUnorderedList">• List</button>
+                    <button type="button" data-cmd="insertOrderedList">1. List</button>
+                    <select data-format="fontSize" aria-label="Ukuran font">
+                        <option value="3">Ukuran</option><option value="2">Kecil</option>
+                        <option value="3">Normal</option><option value="5">Besar</option><option value="7">Sangat besar</option>
+                    </select>
+                    <button type="button" data-cmd="formatBlock" data-value="h2">Judul</button>
+                    <button type="button" data-cmd="formatBlock" data-value="p">Paragraf</button>
+                    <button type="button" data-cmd="uppercase">UPPERCASE</button>
+                    <button type="button" data-cmd="removeFormat">Bersihkan</button>
+                </div>
+                <div class="rich-content" contenteditable="true" data-editor-content><?= $sambutan['isi'] ?></div>
+                <textarea id="isi" name="isi" required hidden><?= e($sambutan['isi']) ?></textarea>
+            </div>
+            <small>Gunakan toolbar untuk paragraf, perataan, B/I/U, daftar, dan ukuran teks.</small>
         </div>
 
         <div class="admin-field">

@@ -11,7 +11,7 @@ $backup = [
 ];
 
 if (turso_enabled()) {
-    $tabel = ['posts', 'agenda', 'kegiatan', 'galeri', 'prestasi', 'partners', 'stats', 'jurusan', 'pengaturan', 'users', 'pendaftar', 'pesan', 'pengunjung', 'kunjungan', 'ip_cache', 'jenis_ppdb', 'jadwal_ppdb', 'sekolah'];
+    $tabel = ['posts', 'agenda', 'kegiatan', 'galeri', 'hero_slides', 'prestasi', 'partners', 'stats', 'jurusan', 'pengaturan', 'users', 'pendaftar', 'pesan', 'pengunjung', 'kunjungan', 'ip_cache', 'jenis_ppdb', 'jadwal_ppdb', 'sekolah'];
     foreach ($tabel as $t) {
         try {
             $backup['tabel'][$t] = turso_query('SELECT * FROM ' . $t);

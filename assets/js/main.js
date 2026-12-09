@@ -36,6 +36,61 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
+    // ===== Animasi reveal setiap section beranda =====
+    var revealSections = document.querySelectorAll('main > section.section, main > section.ppdb-strip');
+    if (revealSections.length) {
+        revealSections.forEach(function (section, index) {
+            section.classList.add('section-reveal');
+            section.style.transitionDelay = Math.min(index * 40, 180) + 'ms';
+        });
+        if ('IntersectionObserver' in window) {
+            var revealObserver = new IntersectionObserver(function (entries, observer) {
+                entries.forEach(function (entry) {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+            revealSections.forEach(function (section) { revealObserver.observe(section); });
+        } else {
+            revealSections.forEach(function (section) { section.classList.add('is-visible'); });
+        }
+    }
+
+    // ===== Slider foto hero =====
+    var heroSlider = document.querySelector('[data-hero-slider]');
+    if (heroSlider) {
+        var heroSlides = Array.prototype.slice.call(heroSlider.querySelectorAll('.hero-slide'));
+        var heroDots = Array.prototype.slice.call(heroSlider.querySelectorAll('[data-hero-dot]'));
+        var heroCaption = document.querySelector('.hero-slide-caption');
+        var heroIndex = Math.max(0, heroSlides.findIndex(function (slide) { return slide.classList.contains('is-active'); }));
+        var heroTimer;
+        function showHeroSlide(next) {
+            if (heroSlides.length < 2) return;
+            heroIndex = (next + heroSlides.length) % heroSlides.length;
+            heroSlides.forEach(function (slide, i) { slide.classList.toggle('is-active', i === heroIndex); });
+            if (heroCaption) heroCaption.textContent = heroSlides[heroIndex].getAttribute('data-caption') || '';
+            heroDots.forEach(function (dot, i) {
+                dot.classList.toggle('is-active', i === heroIndex);
+                dot.setAttribute('aria-selected', i === heroIndex ? 'true' : 'false');
+            });
+        }
+        function restartHeroTimer() {
+            window.clearInterval(heroTimer);
+            if (heroSlides.length > 1) {
+                heroTimer = window.setInterval(function () { showHeroSlide(heroIndex + 1); }, parseInt(heroSlider.dataset.interval, 10) || 6000);
+            }
+        }
+        var prevHero = heroSlider.querySelector('[data-hero-prev]');
+        var nextHero = heroSlider.querySelector('[data-hero-next]');
+        if (prevHero) prevHero.addEventListener('click', function () { showHeroSlide(heroIndex - 1); restartHeroTimer(); });
+        if (nextHero) nextHero.addEventListener('click', function () { showHeroSlide(heroIndex + 1); restartHeroTimer(); });
+        heroDots.forEach(function (dot) { dot.addEventListener('click', function () { showHeroSlide(parseInt(dot.dataset.heroDot, 10)); restartHeroTimer(); }); });
+        heroSlider.addEventListener('mouseenter', function () { window.clearInterval(heroTimer); });
+        heroSlider.addEventListener('mouseleave', restartHeroTimer);
+        restartHeroTimer();
+    }
+
     // ===== Kembali ke atas =====
     var backToTop = document.getElementById('backToTop');
     if (backToTop) {
@@ -119,6 +174,34 @@
             }
         });
     }
+})();
+
+// ===== Interaksi menu kecil dan validasi form PPDB =====
+(function () {
+    var navToggle = document.getElementById('navToggle');
+    var mainNav = document.getElementById('mainNav');
+    if (navToggle && mainNav) {
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && mainNav.classList.contains('open')) navToggle.click(); });
+    }
+    var form = document.getElementById('formPpdb');
+    if (!form) return;
+    var j1 = document.getElementById('jurusan_1'), j2 = document.getElementById('jurusan_2'), agree = form.querySelector('[name="pernyataan"]'), submit = document.getElementById('submitPpdb'), error = document.getElementById('jurusanError');
+    function update() {
+        if (!j1 || !j2 || !submit) return;
+        var selected1 = j1.value;
+        j2.disabled = !selected1;
+        Array.prototype.forEach.call(j2.options, function (opt) { opt.disabled = !!selected1 && opt.value !== '' && opt.value === selected1; });
+        if (j2.value && j2.value === selected1) { j2.value = ''; if (error) error.textContent = 'Pilihan jurusan 2 harus berbeda dari jurusan 1.'; }
+        else if (error) error.textContent = '';
+        var valid = !!selected1 && !!agree && agree.checked && Array.prototype.every.call(form.querySelectorAll('[required]'), function (field) { return field.type === 'checkbox' ? field.checked : !!field.value; }) && (!j2.value || j2.value !== selected1);
+        submit.disabled = !valid;
+    }
+    if (j1) j1.addEventListener('change', update);
+    if (j2) j2.addEventListener('change', update);
+    if (agree) agree.addEventListener('change', update);
+    form.addEventListener('input', update);
+    form.addEventListener('submit', function (e) { update(); if (submit.disabled) { e.preventDefault(); form.reportValidity(); if (j2.value === j1.value && error) error.textContent = 'Pilihan jurusan 2 harus berbeda dari jurusan 1.'; } });
+    update();
 })();
 
 // ===== Penghitung mundur PPDB =====

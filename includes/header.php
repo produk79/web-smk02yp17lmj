@@ -28,7 +28,8 @@ $currentFile = basename($_SERVER['SCRIPT_NAME'] ?? '');
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title><?= e($pageTitle) ?> — <?= e($sekolah['nama'] ?? SITE_NAME) ?></title>
 <meta name="description" content="<?= e($sekolah['nama'] ?? SITE_NAME) ?> — <?= e(SITE_TAGLINE) ?>. Sekolah menengah kejuruan dengan 6 kompetensi keahlian berstandar industri.">
-<link rel="icon" type="image/svg+xml" href="<?= asset('img/logo.svg') ?>">
+<?php $logoSekolah = !empty($sekolah['logo']) ? img_url($sekolah['logo']) : asset('img/logo.svg'); $faviconSekolah = !empty($sekolah['favicon']) ? img_url($sekolah['favicon']) : $logoSekolah; ?>
+<link rel="icon" href="<?= e($faviconSekolah) ?>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
@@ -71,7 +72,7 @@ $currentFile = basename($_SERVER['SCRIPT_NAME'] ?? '');
 <header class="site-header" id="siteHeader">
     <div class="container header-inner">
         <a href="<?= base_path('/') ?>" class="brand">
-            <img src="<?= asset('img/logo.svg') ?>" alt="Logo <?= e($sekolah['nama'] ?? SITE_NAME) ?>" class="brand-logo" width="48" height="48">
+            <img src="<?= e($logoSekolah) ?>" alt="Logo <?= e($sekolah['nama'] ?? SITE_NAME) ?>" class="brand-logo" width="48" height="48">
             <span class="brand-text">
                 <strong><?= e($sekolah['nama'] ?? SITE_NAME) ?></strong>
                 <small><?= e(SITE_TAGLINE) ?></small>

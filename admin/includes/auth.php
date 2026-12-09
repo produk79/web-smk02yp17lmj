@@ -14,13 +14,93 @@ function admin_login_cek() {
     return user_login_cek() && in_array(user_role(), ['administrator', 'tu', 'guru'], true);
 }
 
-/** Wajib login staf. $roles opsional: daftar peran yang diizinkan (mis. ['administrator','tu']). */
-function admin_require_login($roles = []) {
+function admin_permission_file() { return dirname(__DIR__, 2) . '/data/role_permissions.json'; }
+
+/** Daftar fitur panel yang dapat diberikan kepada TU/GURU. */
+function admin_permission_features() {
+    return [
+        'dashboard' => 'Dashboard', 'berita' => 'Berita', 'pengumuman' => 'Pengumuman',
+        'kegiatan' => 'Kegiatan', 'agenda' => 'Agenda', 'galeri' => 'Galeri', 'prestasi' => 'Prestasi',
+        'sarana' => 'Sarana & Prasarana', 'jurusan' => 'Jurusan', 'ppdb' => 'Pengaturan PPDB',
+        'pendaftar' => 'Pendaftar PPDB', 'ppdb-laporan' => 'Laporan Administrasi PPDB',
+        'ppdb-jalur' => 'Jalur PPDB', 'ppdb-jadwal' => 'Jadwal PPDB', 'pesan' => 'Pesan Kontak',
+        'mitra' => 'Mitra Industri', 'sekolah' => 'Data Sekolah', 'profil' => 'Profil Sekolah',
+        'sambutan' => 'Sambutan Kepala Sekolah', 'visi-misi' => 'Visi & Misi', 'hero' => 'Slider Beranda',
+        'pengunjung' => 'Pengunjung', 'pengguna' => 'Pengguna', 'server' => 'Pengaturan Server',
+        'api' => 'API Eksternal',
+    ];
+}
+
+function admin_permission_defaults() {
+    return [
+        'tu' => ['dashboard','berita','pengumuman','kegiatan','agenda','galeri','prestasi','sarana','jurusan','ppdb','pendaftar','ppdb-laporan','ppdb-jalur','ppdb-jadwal','pesan','mitra','sekolah','profil','sambutan','visi-misi','hero'],
+        'guru' => ['dashboard','berita','pengumuman','kegiatan','agenda','galeri','prestasi','sarana'],
+    ];
+}
+
+function admin_permission_all() {
+    static $all = null;
+    if ($all !== null) return $all;
+    $all = [];
+    foreach (['tu','guru'] as $role) {
+        foreach (array_keys(admin_permission_features()) as $feature) $all[$role][$feature] = null;
+    }
+    if (turso_enabled()) {
+        try {
+            foreach (turso_query('SELECT role, feature, allowed FROM role_permissions WHERE role IN (\'tu\',\'guru\')') as $row) {
+                if (isset($all[$row['role']]) && array_key_exists($row['feature'], $all[$row['role']])) $all[$row['role']][$row['feature']] = (int)$row['allowed'] === 1;
+            }
+        } catch (Throwable $e) { /* tabel akan dibuat saat halaman hak akses dibuka */ }
+    } else {
+        $file = admin_permission_file();
+        $json = is_file($file) ? json_decode((string)file_get_contents($file), true) : [];
+        foreach ($json as $role => $items) foreach ((array)$items as $feature => $allowed) if (isset($all[$role]) && array_key_exists($feature, $all[$role])) $all[$role][$feature] = (bool)$allowed;
+    }
+    $defaults = admin_permission_defaults();
+    foreach ($all as $role => &$items) foreach ($items as $feature => $value) if ($value === null) $items[$feature] = in_array($feature, $defaults[$role] ?? [], true);
+    unset($items);
+    return $all;
+}
+
+function admin_permission_save($permissions) {
+    $features = array_keys(admin_permission_features());
+    $clean = ['tu' => [], 'guru' => []];
+    foreach (['tu','guru'] as $role) foreach ($features as $feature) $clean[$role][$feature] = !empty($permissions[$role][$feature]);
+    if (turso_enabled()) {
+        turso_exec('CREATE TABLE IF NOT EXISTS role_permissions (id INTEGER PRIMARY KEY AUTOINCREMENT, role TEXT NOT NULL, feature TEXT NOT NULL, allowed INTEGER NOT NULL DEFAULT 0, UNIQUE(role, feature))');
+        foreach ($clean as $role => $items) foreach ($items as $feature => $allowed) {
+            turso_exec('INSERT OR REPLACE INTO role_permissions (role, feature, allowed) VALUES (?, ?, ?)', [$role, $feature, $allowed ? 1 : 0]);
+        }
+    } else {
+        $dir = dirname(admin_permission_file()); if (!is_dir($dir)) @mkdir($dir, 0775, true);
+        @file_put_contents(admin_permission_file(), json_encode($clean, JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT), LOCK_EX);
+    }
+    return $clean;
+}
+
+function admin_feature_key($feature = null) {
+    if ($feature) return (string)$feature;
+    $page = basename($_SERVER['SCRIPT_NAME'] ?? '');
+    $map = ['index.php'=>'dashboard','acak.php'=>'dashboard','artikel.php'=>(qs('kategori','berita') === 'pengumuman' ? 'pengumuman' : 'berita'), 'api-eksternal.php'=>'api'];
+    if (isset($map[$page])) return $map[$page];
+    return preg_replace('/\.php$/', '', $page);
+}
+
+function admin_izin_fitur($feature) {
+    if (!admin_login_cek()) return false;
+    if (user_role() === 'administrator') return true;
+    $all = admin_permission_all();
+    return !empty($all[user_role()][admin_feature_key($feature)]);
+}
+
+/** Wajib login staf. Administrator selalu penuh; TU/GURU mengikuti izin fitur. */
+function admin_require_login($roles = [], $feature = null) {
     if (!admin_login_cek()) {
         header('Location: ' . base_path('/pages/login.php'));
         exit;
     }
-    if ($roles && !in_array(user_role(), $roles, true)) {
+    $feature = admin_feature_key($feature);
+    if (user_role() !== 'administrator' && !admin_izin_fitur($feature)) {
         admin_flash_set('gagal', 'Anda tidak punya akses ke halaman tersebut.');
         header('Location: ' . base_path('/admin/index.php'));
         exit;
@@ -28,7 +108,13 @@ function admin_require_login($roles = []) {
 }
 
 function admin_boleh($roles) {
-    return empty($roles) || in_array(user_role(), $roles, true);
+    $feature = func_num_args() > 1 ? func_get_arg(1) : null;
+    if (!admin_login_cek()) return false;
+    if (user_role() === 'administrator') return true;
+    if ($feature !== null) return admin_izin_fitur($feature);
+    if (empty($roles)) return admin_izin_fitur(admin_feature_key());
+    // Legacy role lists menjadi izin bawaan saat belum dikonfigurasi.
+    return in_array(user_role(), $roles, true) && admin_izin_fitur(admin_feature_key());
 }
 
 /** Samarkan teks rahasia agar tidak tampil penuh di layar. */
@@ -88,6 +174,20 @@ function admin_upload_gambar($file, $prefix = 'admin') {
     return ['path' => 'uploads/' . $nama];
 }
 
+function admin_upload_brand_asset($file, $prefix = 'brand') {
+    $file = $file ?: ['error' => UPLOAD_ERR_NO_FILE];
+    if (($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) return ['kosong' => true];
+    if (($file['error'] ?? 0) !== UPLOAD_ERR_OK) return ['error' => 'Gagal mengunggah aset (kode ' . (int)$file['error'] . ').'];
+    if ((int)($file['size'] ?? 0) > 1572864) return ['error' => 'Ukuran logo/favicon maksimal 1,5 MB.'];
+    $info = @getimagesize($file['tmp_name']);
+    $extMap = [IMAGETYPE_JPEG => 'jpg', IMAGETYPE_PNG => 'png', IMAGETYPE_WEBP => 'webp', IMAGETYPE_GIF => 'gif', IMAGETYPE_ICO => 'ico'];
+    if (!$info || !isset($extMap[$info[2]])) return ['error' => 'File harus berupa gambar JPG, PNG, WebP, GIF, atau ICO.'];
+    $nama = preg_replace('/[^a-z0-9-]/i', '', $prefix) . '-' . date('YmdHis') . '-' . bin2hex(random_bytes(3)) . '.' . $extMap[$info[2]];
+    $dest = dirname(__DIR__, 2) . '/uploads/' . $nama;
+    if (!@move_uploaded_file($file['tmp_name'], $dest)) return ['error' => 'Gagal menyimpan aset ke folder uploads/.'];
+    return ['path' => 'uploads/' . $nama];
+}
+
 /** Nilai form yang aman untuk ditampilkan kembali */
 function admin_old($key, $default = '') {
     return $_POST[$key] ?? $default;
@@ -115,6 +215,7 @@ function admin_sidebar($aktif) {
         'jurusan'    => ['Jurusan', 'jurusan.php', 'M12 3 1 9l11 6 9-4.9V17h2V9L12 3Zm0 13.7L3.7 9.7 12 5.2l8.3 4.5-8.3 5Z', ['administrator', 'tu']],
         'ppdb'       => ['grup', 'PPDB', 'M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm6 8v-1a7 7 0 0 0-14 0v1h2v-1a5 5 0 0 1 10 0v1h2Zm-6-10a2 2 0 1 1 0-4 2 2 0 0 1 0 4Z', ['administrator', 'tu'], [
             'pendaftar'   => ['Pendaftar PPDB', 'pendaftar.php'],
+            'ppdb-laporan' => ['Laporan Administrasi', 'ppdb-laporan.php'],
             'ppdb-jalur'  => ['Jalur PPDB', 'ppdb-jalur.php'],
             'ppdb-jadwal' => ['Jadwal PPDB', 'ppdb-jadwal.php'],
             'ppdb'        => ['Pengaturan PPDB', 'ppdb.php'],
@@ -124,11 +225,13 @@ function admin_sidebar($aktif) {
         'pengunjung' => ['Pengunjung', 'pengunjung.php', 'M4 20v-8h3v8H4Zm6 0V4h3v16h-3Zm6 0v-5h3v5h-3Z', ['administrator']],
         'visi-misi'  => ['Visi &amp; Misi', 'visi-misi.php', 'M12 3l9 5-9 5-9-5 9-5Zm-7 8.7V17a7 7 0 0 0 14 0v-5.3l-7 3.9-7-3.9Z', ['administrator', 'tu']],
         'sekolah'    => ['Data Sekolah', 'sekolah.php', 'M12 3 1 9l11 6 9-4.9V17h2V9L12 3Zm0 13.7L3.7 9.7 12 5.2l8.3 4.5-8.3 5ZM5 18h14v2H5v-2Z', ['administrator', 'tu']],
+        'hero'       => ['Slider Beranda', 'hero.php', 'M4 5h16v14H4zM7 16l3-4 2 2 2-3 3 5H7Z', ['administrator', 'tu']],
         'profil'     => ['Profil Sekolah', 'profil.php', 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6Zm0 14c-2.8 0-6-1.5-7.8-4.2.2-2.3 5.3-3.6 7.8-3.6s7.6 1.3 7.8 3.6C18 17.5 14.8 19 12 19Z', ['administrator', 'tu']],
         'sambutan'   => ['Sambutan Kepsek', 'sambutan.php', 'M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm0 2c-3.3 0-8 1.7-8 5v3h16v-3c0-3.3-4.7-5-8-5Z', ['administrator', 'tu']],
         'pengguna'   => ['Pengguna', 'pengguna.php', 'M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4 0-8 2-8 5v1h16v-1c0-3-4-5-8-5Z', ['administrator']],
         'server'     => ['Pengaturan Server', 'server.php', 'M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm0 4h16v8H4V8Zm3 1H5v2h2V9Zm3 0H8v2h2V9Z', ['administrator']],
         'api'        => ['API Eksternal', 'api-eksternal.php', 'M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm0 2a8 8 0 1 1-8 8 8 8 0 0 1 8-8Zm0 11a3 3 0 1 1 3-3 3 3 0 0 1-3 3Zm-1-10h2v6h-2V5Z', ['administrator']],
+        'hak-akses'  => ['Hak Akses Role', 'hak-akses.php', 'M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm1 5h-2v6h6v-2h-4V7Z', ['administrator']],
     ];
     ?>
     <aside class="admin-sidebar">
@@ -141,15 +244,24 @@ function admin_sidebar($aktif) {
         </a>
         <nav class="admin-nav">
             <?php foreach ($menu as $k => $m): ?>
-                <?php if (!admin_boleh($m[3])) continue; ?>
+                <?php
+                    $bolehMenu = admin_boleh($m[3], $k);
+                    if ($m[0] === 'grup' && !$bolehMenu) {
+                        foreach ($m[4] as $subKey => $subItem) { if (admin_boleh([], $subKey)) { $bolehMenu = true; break; } }
+                    }
+                    if (!$bolehMenu) continue;
+                ?>
                 <?php if ($m[0] === 'grup'): ?>
-                    <div class="admin-nav-grup">
-                        <span class="admin-nav-grup-judul">
+                    <?php $grupTerbuka = in_array($aktif, array_keys($m[4]), true); ?>
+                    <div class="admin-nav-grup <?= $grupTerbuka ? 'is-open' : '' ?>">
+                        <button type="button" class="admin-nav-grup-judul" data-admin-submenu-toggle aria-expanded="<?= $grupTerbuka ? 'true' : 'false' ?>">
                             <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="<?= $m[2] ?>"/></svg>
                             <?= $m[1] ?>
-                        </span>
+                            <span class="admin-nav-chevron" aria-hidden="true">⌄</span>
+                        </button>
                         <div class="admin-nav-grup-sub">
                             <?php foreach ($m[4] as $sk => $sm): ?>
+                                <?php if (!admin_boleh([], $sk)) continue; ?>
                                 <a href="<?= base_path('/admin/' . $sm[1]) ?>" class="<?= $aktif === $sk ? 'active' : '' ?>">
                                     <?= $sm[0] ?>
                                 </a>
@@ -198,7 +310,8 @@ function admin_header($judul, $aktif = '') {
 <?php admin_sidebar($aktif); ?>
 <main class="admin-main">
     <header class="admin-topbar">
-        <h1><?= e($judul) ?></h1>
+        <button type="button" class="admin-mobile-toggle" data-admin-menu-toggle aria-label="Buka menu admin" aria-expanded="false"><span></span><span></span><span></span></button>
+        <div class="admin-breadcrumb"><span>Panel Admin</span><strong><?= e($judul) ?></strong></div>
         <div class="admin-topbar-kanan">
             <span class="admin-mode <?= DEMO_MODE ? '' : 'admin-mode-live' ?>">
                 <?= DEMO_MODE ? 'Mode Demo (data lokal)' : 'Terhubung ke Turso' ?>
@@ -222,6 +335,7 @@ function admin_footer() {
     </div>
     <footer class="admin-footer">Panel Admin <?= e(SITE_NAME) ?> — © <?= date('Y') ?></footer>
 </main>
+<div class="admin-sidebar-backdrop" data-admin-menu-close aria-hidden="true"></div>
 
 <!-- Modal konfirmasi hapus (dipakai semua halaman admin) -->
 <div class="admin-modal-overlay" id="adminHapusModal" aria-hidden="true">

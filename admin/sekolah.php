@@ -27,20 +27,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $nama      = trim((string)($_POST['nama'] ?? ''));
     $alamat    = trim((string)($_POST['alamat'] ?? ''));
+    $provinsi  = trim((string)($_POST['provinsi'] ?? ''));
+    $kotaKab   = trim((string)($_POST['kota_kab'] ?? ''));
+    $kecamatan = trim((string)($_POST['kecamatan'] ?? ''));
+    $kelurahan = trim((string)($_POST['kelurahan'] ?? ''));
     $telepon   = trim((string)($_POST['telepon'] ?? ''));
     $email     = trim((string)($_POST['email'] ?? ''));
     $latitude  = trim((string)($_POST['latitude'] ?? ''));
     $longitude = trim((string)($_POST['longitude'] ?? ''));
     $mapsUrl   = trim((string)($_POST['maps_url'] ?? ''));
     $mapsEmbed = trim((string)($_POST['maps_embed'] ?? ''));
+    $logo = trim((string)($_POST['logo_lama'] ?? ($info['logo'] ?? '')));
+    $favicon = trim((string)($_POST['favicon_lama'] ?? ($info['favicon'] ?? '')));
 
     if (mb_strlen($nama) < 3) $errors[] = 'Nama sekolah minimal 3 karakter.';
     if ($alamat === '') $errors[] = 'Alamat sekolah wajib diisi.';
+    if ($provinsi === '') $errors[] = 'Provinsi sekolah wajib diisi.';
+    if ($kotaKab === '') $errors[] = 'Kota/Kabupaten sekolah wajib diisi.';
+    if ($kecamatan === '') $errors[] = 'Kecamatan sekolah wajib diisi.';
     if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = 'Format email sekolah tidak valid.';
     if ($latitude !== '' && !is_numeric($latitude)) $errors[] = 'Koordinat lintang (latitude) harus berupa angka, mis. -7.9666.';
     if ($longitude !== '' && !is_numeric($longitude)) $errors[] = 'Koordinat bujur (longitude) harus berupa angka, mis. 112.6326.';
     if ($mapsUrl !== '' && !preg_match('#^https?://#i', $mapsUrl)) $errors[] = 'URL Google Maps harus diawali http:// atau https://.';
     if ($mapsEmbed !== '' && !preg_match('#^https?://#i', $mapsEmbed)) $errors[] = 'URL embed peta harus diawali http:// atau https://.';
+    $logoUpload = admin_upload_brand_asset($_FILES['logo_baru'] ?? null, 'logo-sekolah');
+    $faviconUpload = admin_upload_brand_asset($_FILES['favicon_baru'] ?? null, 'favicon-sekolah');
+    if (isset($logoUpload['error'])) $errors[] = $logoUpload['error']; elseif (isset($logoUpload['path'])) $logo = $logoUpload['path'];
+    if (isset($faviconUpload['error'])) $errors[] = $faviconUpload['error']; elseif (isset($faviconUpload['path'])) $favicon = $faviconUpload['path'];
 
     $sosmed = [];
     $namaSosmed = (array)($_POST['sosmed_nama'] ?? []);
@@ -62,9 +75,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     $info = [
-        'nama' => $nama, 'alamat' => $alamat, 'telepon' => $telepon, 'email' => $email,
+        'nama' => $nama, 'alamat' => $alamat, 'provinsi' => $provinsi, 'kota_kab' => $kotaKab, 'kecamatan' => $kecamatan, 'kelurahan' => $kelurahan, 'telepon' => $telepon, 'email' => $email,
         'latitude' => $latitude, 'longitude' => $longitude,
-        'maps_url' => $mapsUrl, 'maps_embed' => $mapsEmbed, 'sosmed' => $sosmed,
+        'maps_url' => $mapsUrl, 'maps_embed' => $mapsEmbed, 'logo' => $logo, 'favicon' => $favicon, 'sosmed' => $sosmed,
     ];
 
     if (!$errors) {
@@ -96,7 +109,7 @@ admin_header('Data Sekolah', 'sekolah');
     <h2>Identitas Sekolah</h2>
     <p class="admin-hint">Data ini dipakai otomatis di header, footer, halaman kontak, PPDB, dan peta lokasi website.</p>
 
-    <form method="post" action="<?= e($baseUrl) ?>" class="admin-form">
+    <form method="post" enctype="multipart/form-data" action="<?= e($baseUrl) ?>" class="admin-form">
         <input type="hidden" name="csrf" value="<?= e(admin_csrf_token()) ?>">
 
         <div class="admin-form-grid">
@@ -115,9 +128,34 @@ admin_header('Data Sekolah', 'sekolah');
             <textarea id="alamat" name="alamat" rows="3" required><?= e($info['alamat'] ?? '') ?></textarea>
         </div>
 
+        <div class="admin-form-grid admin-form-grid-4">
+            <div class="admin-field"><label for="provinsi">Provinsi <span class="wajib">*</span></label><input type="text" id="provinsi" name="provinsi" list="provinsiOptions" required value="<?= e($info['provinsi'] ?? '') ?>" placeholder="Cari dan pilih provinsi"><datalist id="provinsiOptions"><?php foreach (daftar_provinsi() as $p): ?><option value="<?= e($p) ?>"></option><?php endforeach; ?></datalist></div>
+            <div class="admin-field"><label for="kota_kab">Kota/Kabupaten <span class="wajib">*</span></label><input type="text" id="kota_kab" name="kota_kab" list="kota_kabOptions" required value="<?= e($info['kota_kab'] ?? '') ?>" placeholder="Cari kota/kabupaten"></div>
+            <div class="admin-field"><label for="kecamatan">Kecamatan <span class="wajib">*</span></label><input type="text" id="kecamatan" name="kecamatan" list="kecamatanOptions" required value="<?= e($info['kecamatan'] ?? '') ?>" placeholder="Cari kecamatan"></div>
+            <div class="admin-field"><label for="kelurahan">Kelurahan/Desa</label><input type="text" id="kelurahan" name="kelurahan" list="kelurahanOptions" value="<?= e($info['kelurahan'] ?? '') ?>" placeholder="Cari kelurahan/desa"></div>
+        </div>
+        <p class="admin-hint">Ketik beberapa huruf untuk mencari pilihan wilayah. Kota/kabupaten, kecamatan, dan kelurahan akan mengikuti provinsi serta wilayah sebelumnya.</p>
+
         <div class="admin-field">
             <label for="email">Email Sekolah</label>
             <input type="email" id="email" name="email" maxlength="120" value="<?= e($info['email'] ?? '') ?>" placeholder="info@sekolah.sch.id">
+        </div>
+
+        <h3 class="admin-form-subjudul">Logo &amp; Favicon</h3>
+        <p class="admin-hint">Format JPG, PNG, WebP, GIF, atau ICO. Ukuran maksimal 1,5 MB per file.</p>
+        <div class="admin-form-grid">
+            <div class="admin-field">
+                <label for="logo_baru">Logo Sekolah</label>
+                <input type="file" id="logo_baru" name="logo_baru" accept="image/jpeg,image/png,image/webp,image/gif,image/x-icon">
+                <input type="hidden" name="logo_lama" value="<?= e($info['logo'] ?? '') ?>">
+                <?php if (!empty($info['logo'])): ?><img src="<?= e(img_url($info['logo'])) ?>" alt="Logo saat ini" class="admin-thumb"><small>Logo saat ini</small><?php endif; ?>
+            </div>
+            <div class="admin-field">
+                <label for="favicon_baru">Favicon</label>
+                <input type="file" id="favicon_baru" name="favicon_baru" accept="image/jpeg,image/png,image/webp,image/gif,image/x-icon">
+                <input type="hidden" name="favicon_lama" value="<?= e($info['favicon'] ?? '') ?>">
+                <?php if (!empty($info['favicon'])): ?><img src="<?= e(img_url($info['favicon'])) ?>" alt="Favicon saat ini" class="admin-thumb-mini"><small>Favicon saat ini</small><?php endif; ?>
+            </div>
         </div>
 
         <h3 class="admin-form-subjudul">Koordinat &amp; Peta</h3>
@@ -207,5 +245,7 @@ admin_header('Data Sekolah', 'sekolah');
     });
 })();
 </script>
+<script src="<?= asset('js/wilayah.js') ?>"></script>
+<script>initWilayah(<?= json_encode(daftar_wilayah(), JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES) ?>);</script>
 
 <?php admin_footer(); ?>

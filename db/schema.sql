@@ -108,6 +108,17 @@ CREATE TABLE IF NOT EXISTS stats (
     suffix  TEXT
 );
 
+-- ---------- HERO / SLIDER BERANDA ----------
+CREATE TABLE IF NOT EXISTS hero_slides (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    title       TEXT NOT NULL,
+    image       TEXT NOT NULL,
+    caption     TEXT,
+    urutan      INTEGER DEFAULT 0,
+    aktif       INTEGER DEFAULT 1,
+    created_at  TEXT DEFAULT (datetime('now'))
+);
+
 -- ---------- PESAN KONTAK ----------
 CREATE TABLE IF NOT EXISTS pesan (
     id          INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -153,6 +164,9 @@ CREATE TABLE IF NOT EXISTS pendaftar (
     kk              TEXT,                                  -- uploads/... (opsional)
     status          TEXT DEFAULT 'pending',                -- seleksi: pending | lolos | belum_lolos
     status_bayar    TEXT DEFAULT 'belum',                  -- verifikasi administrasi: lunas | belum
+    payment_nominal INTEGER DEFAULT 0,
+    payment_date    TEXT,
+    payment_note    TEXT,
     created_at      TEXT DEFAULT (datetime('now'))
 );
 CREATE INDEX IF NOT EXISTS idx_pendaftar_nisn ON pendaftar(nisn);
@@ -184,12 +198,18 @@ CREATE TABLE IF NOT EXISTS sekolah (
     id          INTEGER PRIMARY KEY,
     nama        TEXT,
     alamat      TEXT,
+    provinsi    TEXT,
+    kota_kab    TEXT,
+    kecamatan   TEXT,
+    kelurahan   TEXT,
     telepon     TEXT,
     email       TEXT,
     latitude    TEXT,
     longitude   TEXT,
     maps_url    TEXT,
     maps_embed  TEXT,
+    logo        TEXT,
+    favicon     TEXT,
     sosmed      TEXT DEFAULT '[]',                          -- JSON: [{nama,url,ikon}]
     updated_at  TEXT
 );
@@ -234,6 +254,16 @@ CREATE TABLE IF NOT EXISTS users (
     nama        TEXT,
     role        TEXT DEFAULT 'calon',
     created_at  TEXT DEFAULT (datetime('now'))
+);
+
+-- ---------- HAK AKSES FITUR PANEL ----------
+-- Administrator selalu memiliki akses penuh; baris di bawah ini mengatur TU/GURU.
+CREATE TABLE IF NOT EXISTS role_permissions (
+    id       INTEGER PRIMARY KEY AUTOINCREMENT,
+    role     TEXT NOT NULL,
+    feature  TEXT NOT NULL,
+    allowed  INTEGER NOT NULL DEFAULT 0,
+    UNIQUE(role, feature)
 );
 
 -- ---------- DATA AWAL JALUR PPDB ----------

@@ -4,6 +4,8 @@ require_once __DIR__ . '/data.php';
 $jurusanFooter = get_jurusan();
 $sekolahFooter = sekolah_info();
 $sosmedFooter = $sekolahFooter['sosmed'] ?? [];
+$mapsEmbed = sekolah_maps_embed($sekolahFooter);
+$mapsUrl = sekolah_maps_url($sekolahFooter);
 ?>
 </main>
 
@@ -23,7 +25,7 @@ $sosmedFooter = $sekolahFooter['sosmed'] ?? [];
     <div class="container footer-grid">
         <div class="footer-col footer-about">
             <a href="<?= base_path('/') ?>" class="brand brand-footer">
-                <img src="<?= asset('img/logo.svg') ?>" alt="Logo" width="44" height="44">
+                <img src="<?= e(!empty($sekolahFooter['logo']) ? img_url($sekolahFooter['logo']) : asset('img/logo.svg')) ?>" alt="Logo" width="44" height="44">
                 <span class="brand-text">
                     <strong><?= e($sekolahFooter['nama'] ?? SITE_NAME) ?></strong>
                     <small><?= e(SITE_TAGLINE) ?></small>
@@ -67,14 +69,13 @@ $sosmedFooter = $sekolahFooter['sosmed'] ?? [];
                 <?php if (!empty($sekolahFooter['alamat'])): ?>
                 <li>
                     <?= sosmed_icon_svg('location', 16) ?>
-                    <span><?= e($sekolahFooter['alamat']) ?></span>
+                    <span><?= e(implode(', ', array_filter([$sekolahFooter['alamat'] ?? '', $sekolahFooter['kelurahan'] ?? '', $sekolahFooter['kecamatan'] ?? '', $sekolahFooter['kota_kab'] ?? '', $sekolahFooter['provinsi'] ?? '']))) ?></span>
                 </li>
                 <?php endif; ?>
                 <?php if (!empty($sekolahFooter['telepon'])): ?>
                 <li>
                     <?= sosmed_icon_svg('phone', 16) ?>
-                    <a href="<?= tel_link($sekolahFooter['telepon']) ?>"><?= e($sekolahFooter['telepon']) ?></a>
-                    <?php if (!empty($sekolahFooter['email'])): ?>/ <a href="mailto:<?= e($sekolahFooter['email']) ?>"><?= e($sekolahFooter['email']) ?></a><?php endif; ?>
+                    <span><a href="<?= tel_link($sekolahFooter['telepon']) ?>"><?= e($sekolahFooter['telepon']) ?></a><?php if (!empty($sekolahFooter['email'])): ?><br><a href="mailto:<?= e($sekolahFooter['email']) ?>"><?= e($sekolahFooter['email']) ?></a><?php endif; ?></span>
                 </li>
                 <?php elseif (!empty($sekolahFooter['email'])): ?>
                 <li>
@@ -83,21 +84,17 @@ $sosmedFooter = $sekolahFooter['sosmed'] ?? [];
                 </li>
                 <?php endif; ?>
             </ul>
+            <?php if ($mapsEmbed !== ''): ?>
+            <details class="footer-map footer-map-inline">
+                <summary>Lokasi Sekolah <span>Lihat peta</span></summary>
+                <div class="footer-map-frame">
+                    <iframe src="<?= e($mapsEmbed) ?>" width="100%" height="150" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta lokasi <?= e($sekolahFooter['nama'] ?? SITE_NAME) ?>"></iframe>
+                </div>
+                <?php if ($mapsUrl !== ''): ?><p class="footer-map-link"><a href="<?= e($mapsUrl) ?>" target="_blank" rel="noopener">Buka di Google Maps &rarr;</a></p><?php endif; ?>
+            </details>
+            <?php endif; ?>
         </div>
     </div>
-
-    <?php $mapsEmbed = sekolah_maps_embed($sekolahFooter); $mapsUrl = sekolah_maps_url($sekolahFooter); ?>
-    <?php if ($mapsEmbed !== ''): ?>
-    <div class="footer-map">
-        <div class="container">
-            <h4>Lokasi Sekolah</h4>
-            <div class="footer-map-frame">
-                <iframe src="<?= e($mapsEmbed) ?>" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta lokasi <?= e($sekolahFooter['nama'] ?? SITE_NAME) ?>"></iframe>
-            </div>
-            <?php if ($mapsUrl !== ''): ?><p class="footer-map-link"><a href="<?= e($mapsUrl) ?>" target="_blank" rel="noopener">Buka di Google Maps &rarr;</a></p><?php endif; ?>
-        </div>
-    </div>
-    <?php endif; ?>
 
     <div class="footer-bottom">
         <div class="container footer-bottom-inner">

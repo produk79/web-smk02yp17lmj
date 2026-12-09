@@ -27,6 +27,8 @@ function img_url($img) {
     $img = (string)$img;
     if ($img === '') return asset('img/gedung.jpg');
     if (preg_match('#^(https?:)?//#i', $img)) return $img;
+    if (strpos($img, 'assets/') === 0) return base_path('/' . ltrim($img, '/'));
+    if (strpos($img, 'img/') === 0) return asset($img);
     if ($img[0] === '/' || strpos($img, 'uploads/') === 0) return base_path('/' . ltrim($img, '/'));
     return asset('img/' . $img);
 }
@@ -86,6 +88,50 @@ function daftar_provinsi() {
         'Sulawesi Utara', 'Gorontalo', 'Sulawesi Tengah', 'Sulawesi Barat', 'Sulawesi Selatan', 'Sulawesi Tenggara',
         'Maluku', 'Maluku Utara', 'Papua', 'Papua Barat', 'Papua Barat Daya',
         'Papua Pegunungan', 'Papua Tengah', 'Papua Selatan',
+    ];
+}
+
+/** Data wilayah ringan untuk input pencarian berantai. Nilai dapat diperluas tanpa mengubah tabel sekolah/PPDB. */
+function daftar_wilayah() {
+    return [
+        'Aceh' => ['Kota Banda Aceh' => ['Baiturrahman','Kuta Alam','Syiah Kuala']],
+        'Sumatera Utara' => ['Kota Medan' => ['Medan Baru','Medan Kota','Medan Selayang']],
+        'Sumatera Barat' => ['Kota Padang' => ['Koto Tangah','Padang Barat','Padang Timur']],
+        'Riau' => ['Kota Pekanbaru' => ['Bukit Raya','Tampan','Marpoyan Damai']],
+        'Kepulauan Riau' => ['Kota Batam' => ['Batam Kota','Lubuk Baja','Sekupang']],
+        'Jambi' => ['Kota Jambi' => ['Kota Baru','Jambi Selatan','Telanaipura']],
+        'Sumatera Selatan' => ['Kota Palembang' => ['Ilir Barat I','Ilir Timur I','Sukarami']],
+        'Bangka Belitung' => ['Kota Pangkalpinang' => ['Bukit Intan','Gerunggang','Taman Sari']],
+        'Bengkulu' => ['Kota Bengkulu' => ['Gading Cempaka','Ratu Agung','Selebar']],
+        'Lampung' => ['Kota Bandar Lampung' => ['Kedaton','Rajabasa','Tanjung Karang Barat']],
+        'DKI Jakarta' => ['Kota Jakarta Selatan' => ['Kebayoran Baru','Pancoran','Tebet'], 'Kota Jakarta Timur' => ['Cakung','Duren Sawit','Jatinegara']],
+        'Banten' => ['Kota Tangerang' => ['Cibodas','Karawaci','Tangerang'], 'Kota Serang' => ['Cipocok Jaya','Kasemen','Serang']],
+        'Jawa Barat' => ['Kota Bandung' => ['Coblong','Sukajadi','Cicendo'], 'Kota Bekasi' => ['Bekasi Barat','Bekasi Timur','Jatiasih'], 'Kabupaten Bogor' => ['Cibinong','Cileungsi','Gunung Putri']],
+        'Jawa Tengah' => ['Kota Semarang' => ['Banyumanik','Candisari','Tembalang'], 'Kota Surakarta' => ['Banjarsari','Jebres','Laweyan'], 'Kabupaten Banyumas' => ['Banyumas','Cilongok','Purwokerto Utara']],
+        'DI Yogyakarta' => ['Kota Yogyakarta' => ['Gondokusuman','Jetis','Umbulharjo'], 'Kabupaten Sleman' => ['Depok','Gamping','Sleman']],
+        'Jawa Timur' => ['Kota Malang' => ['Blimbing' => ['Arjosari','Blimbing','Bunulrejo','Jodipan','Kesatrian','Pandanwangi','Polehan','Purwantoro'], 'Kedungkandang' => ['Arjowinangun','Bumiayu','Kedungkandang','Madyopuro','Sawojajar'], 'Klojen' => ['Bareng','Gading Kasri','Kasin','Kauman','Klojen','Oro-oro Dowo'], 'Lowokwaru' => ['Dinoyo','Jatimulyo','Ketawanggede','Lowokwaru','Merjosari','Mojolangu','Tlogomas'], 'Sukun' => ['Bandungrejosari','Ciptomulyo','Gadang','Karangbesuki','Sukun']], 'Kota Surabaya' => ['Gubeng','Rungkut','Sukolilo','Tegalsari'], 'Kabupaten Sidoarjo' => ['Candi','Sidoarjo','Taman'], 'Kabupaten Kediri' => ['Kandat','Pare','Plosoklaten']],
+        'Bali' => ['Kota Denpasar' => ['Denpasar Barat','Denpasar Selatan','Denpasar Timur']],
+        'Nusa Tenggara Barat' => ['Kota Mataram' => ['Ampenan','Cakranegara','Mataram']],
+        'Nusa Tenggara Timur' => ['Kota Kupang' => ['Alak','Kelapa Lima','Oebobo']],
+        'Kalimantan Barat' => ['Kota Pontianak' => ['Pontianak Barat','Pontianak Kota','Pontianak Selatan']],
+        'Kalimantan Tengah' => ['Kota Palangka Raya' => ['Jekan Raya','Pahandut','Sebangau']],
+        'Kalimantan Selatan' => ['Kota Banjarmasin' => ['Banjarmasin Barat','Banjarmasin Selatan','Banjarmasin Timur']],
+        'Kalimantan Timur' => ['Kota Samarinda' => ['Samarinda Ilir','Samarinda Ulu','Sungai Kunjang']],
+        'Kalimantan Utara' => ['Kota Tarakan' => ['Tarakan Barat','Tarakan Tengah','Tarakan Timur']],
+        'Sulawesi Utara' => ['Kota Manado' => ['Malalayang','Sario','Wanea']],
+        'Gorontalo' => ['Kota Gorontalo' => ['Dungingi','Kota Selatan','Kota Tengah']],
+        'Sulawesi Tengah' => ['Kota Palu' => ['Mantikulore','Palu Barat','Palu Timur']],
+        'Sulawesi Selatan' => ['Kota Makassar' => ['Biringkanaya','Panakkukang','Rappocini']],
+        'Sulawesi Barat' => ['Kabupaten Mamuju' => ['Mamuju','Simboro','Tapalang']],
+        'Sulawesi Tenggara' => ['Kota Kendari' => ['Baruga','Kadia','Mandonga']],
+        'Maluku' => ['Kota Ambon' => ['Baguala','Nusaniwe','Sirimau']],
+        'Maluku Utara' => ['Kota Ternate' => ['Ternate Selatan','Ternate Tengah','Ternate Utara']],
+        'Papua' => ['Kota Jayapura' => ['Abepura','Jayapura Selatan','Jayapura Utara']],
+        'Papua Barat' => ['Kabupaten Manokwari' => ['Manokwari Barat','Manokwari Timur','Prafi']],
+        'Papua Barat Daya' => ['Kota Sorong' => ['Klaurung','Sorong','Sorong Timur']],
+        'Papua Pegunungan' => ['Kabupaten Jayawijaya' => ['Wamena','Asolokobal','Hubikosi']],
+        'Papua Tengah' => ['Kabupaten Mimika' => ['Mimika Baru','Kuala Kencana','Kwamki Narama']],
+        'Papua Selatan' => ['Kabupaten Merauke' => ['Merauke','Semangga','Tanah Miring']],
     ];
 }
 

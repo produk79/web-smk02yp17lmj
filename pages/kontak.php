@@ -60,7 +60,7 @@ include __DIR__ . '/../includes/header.php';
                     </span>
                     <div>
                         <h3>Alamat</h3>
-                        <p><?= e($sekolah['alamat'] ?? SITE_ALAMAT) ?></p>
+                        <p><?= e(sekolah_alamat_lengkap($sekolah) ?: SITE_ALAMAT) ?></p>
                         <?php $mapsUrl = sekolah_maps_url($sekolah); ?>
                         <?php if ($mapsUrl !== ''): ?><a href="<?= e($mapsUrl) ?>" target="_blank" rel="noopener" class="link-more">Buka di Google Maps</a><?php endif; ?>
                     </div>
