@@ -8,6 +8,10 @@ if (!user_login_cek() || user_role() !== 'calon') {
     header('Location: ' . url_pages('login.php'));
     exit;
 }
+if (!user_portal_boleh('portal-lengkapi')) {
+    header('Location: ' . url_pages('portal.php'));
+    exit;
+}
 $u = user_sekarang();
 $calon = pendaftar_cari_email($u['email']);
 if (!$calon) {

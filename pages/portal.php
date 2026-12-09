@@ -14,21 +14,43 @@ if (in_array($u['role'], ['administrator', 'tu', 'guru'], true)) {
     exit;
 }
 
+if (!user_portal_boleh('portal')) {
+    $pageTitle = 'Akses Dibatasi';
+    include __DIR__ . '/../includes/header.php';
+    ?>
+    <section class="section">
+        <div class="container container-narrow">
+            <div class="card" style="padding:32px;text-align:center">
+                <h2>Akses Portal Dibatasi</h2>
+                <p>Akun Anda belum diberi izin untuk membuka portal. Silakan hubungi administrator sekolah.</p>
+                <a href="<?= e(url_pages('logout.php')) ?>" class="btn btn-accent">Keluar</a>
+            </div>
+        </div>
+    </section>
+    <?php
+    include __DIR__ . '/../includes/footer.php';
+    exit;
+}
+
 $errors = [];
 $sukses = '';
 
 // Ubah password
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['mode'] ?? '') === 'password') {
-    $lama = (string)($_POST['password_lama'] ?? '');
-    $baru = (string)($_POST['password_baru'] ?? '');
-    $akun = users_cari_email($u['email']);
-    if (!$akun || !password_verify($lama, (string)($akun['password'] ?? ''))) {
-        $errors[] = 'Password lama salah.';
-    } elseif (strlen($baru) < 6) {
-        $errors[] = 'Password baru minimal 6 karakter.';
+    if (!user_portal_boleh('portal-password')) {
+        $errors[] = 'Akun Anda tidak memiliki izin mengubah password.';
     } else {
-        users_ubah_password($u['email'], $baru);
-        $sukses = 'Password berhasil diubah.';
+        $lama = (string)($_POST['password_lama'] ?? '');
+        $baru = (string)($_POST['password_baru'] ?? '');
+        $akun = users_cari_email($u['email']);
+        if (!$akun || !password_verify($lama, (string)($akun['password'] ?? ''))) {
+            $errors[] = 'Password lama salah.';
+        } elseif (strlen($baru) < 6) {
+            $errors[] = 'Password baru minimal 6 karakter.';
+        } else {
+            users_ubah_password($u['email'], $baru);
+            $sukses = 'Password berhasil diubah.';
+        }
     }
 }
 
@@ -67,7 +89,7 @@ include __DIR__ . '/../includes/header.php';
                 <a href="<?= url_pages('logout.php') ?>" class="btn btn-outline btn-sm btn-block">Keluar</a>
             </div>
 
-            <?php if ($calon): ?>
+            <?php if ($calon && user_portal_boleh('portal-status')): ?>
                 <div class="portal-status-card">
                     <h4>Status Pendaftaran</h4>
                     <p>No. Pendaftaran: <strong><?= e($calon['no_pendaftaran'] ?? '-') ?></strong></p>
@@ -86,7 +108,9 @@ include __DIR__ . '/../includes/header.php';
                             Mohon maaf, kamu <strong>BELUM LOLOS</strong> seleksi <?= e(SITE_NAME) ?>. Tetap semangat!
                         <?php endif; ?>
                     </p>
-                    <a href="<?= url_pages('portal-lengkapi.php') ?>" class="btn btn-accent btn-sm btn-block">Lengkapi Data</a>
+                    <?php if (user_portal_boleh('portal-lengkapi')): ?>
+                        <a href="<?= url_pages('portal-lengkapi.php') ?>" class="btn btn-accent btn-sm btn-block">Lengkapi Data</a>
+                    <?php endif; ?>
                 </div>
             <?php endif; ?>
         </aside>
@@ -152,6 +176,7 @@ include __DIR__ . '/../includes/header.php';
                 </div>
             </div>
 
+            <?php if (user_portal_boleh('portal-password')): ?>
             <div class="card portal-card">
                 <h2>Ubah Password</h2>
                 <form method="post" action="" class="portal-password-form">
@@ -167,6 +192,7 @@ include __DIR__ . '/../includes/header.php';
                     <button type="submit" class="btn btn-accent btn-sm">Simpan Password</button>
                 </form>
             </div>
+            <?php endif; ?>
         </div>
     </div>
 </section>
