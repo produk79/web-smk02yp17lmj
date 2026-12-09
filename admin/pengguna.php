@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             }
             if (strlen($password) < 6) $errors[] = 'Password minimal 6 karakter.';
-            if (!in_array($role, ['tu', 'guru', 'siswa'], true)) $errors[] = 'Pilih peran yang valid.';
+            if (!in_array($role, ['tu', 'guru', 'siswa', 'calon'], true)) $errors[] = 'Pilih peran yang valid.';
 
             if (!$errors) {
                 users_tambah($email, $password, $nama, $role, $username);
@@ -121,6 +121,7 @@ admin_header('Kelola Pengguna', 'pengguna');
                         <option value="tu" <?= admin_old('role') === 'tu' ? 'selected' : '' ?>>Tata Usaha (TU)</option>
                         <option value="guru" <?= admin_old('role') === 'guru' ? 'selected' : '' ?>>Guru</option>
                         <option value="siswa" <?= admin_old('role') === 'siswa' ? 'selected' : '' ?>>Siswa</option>
+                        <option value="calon" <?= admin_old('role') === 'calon' ? 'selected' : '' ?>>Calon Siswa</option>
                     </select>
                 </div>
                 <div class="admin-field admin-field-submit">

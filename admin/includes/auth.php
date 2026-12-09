@@ -26,6 +26,7 @@ function admin_permission_features() {
         'ppdb-jalur' => 'Jalur PPDB', 'ppdb-jadwal' => 'Jadwal PPDB', 'pesan' => 'Pesan Kontak',
         'mitra' => 'Mitra Industri', 'sekolah' => 'Data Sekolah', 'profil' => 'Profil Sekolah',
         'sambutan' => 'Sambutan Kepala Sekolah', 'visi-misi' => 'Visi & Misi', 'hero' => 'Slider Beranda',
+        'karyawan' => 'Data Karyawan',
         'pengunjung' => 'Pengunjung', 'pengguna' => 'Pengguna', 'server' => 'Pengaturan Server',
         'api' => 'API Eksternal',
     ];
@@ -33,7 +34,7 @@ function admin_permission_features() {
 
 function admin_permission_defaults() {
     return [
-        'tu' => ['dashboard','berita','pengumuman','kegiatan','agenda','galeri','prestasi','sarana','jurusan','ppdb','pendaftar','ppdb-laporan','ppdb-jalur','ppdb-jadwal','pesan','mitra','sekolah','profil','sambutan','visi-misi','hero'],
+        'tu' => ['dashboard','berita','pengumuman','kegiatan','agenda','galeri','prestasi','sarana','jurusan','ppdb','pendaftar','ppdb-laporan','ppdb-jalur','ppdb-jadwal','pesan','mitra','sekolah','profil','sambutan','visi-misi','hero','karyawan'],
         'guru' => ['dashboard','berita','pengumuman','kegiatan','agenda','galeri','prestasi','sarana'],
     ];
 }
@@ -228,6 +229,7 @@ function admin_sidebar($aktif) {
         'hero'       => ['Slider Beranda', 'hero.php', 'M4 5h16v14H4zM7 16l3-4 2 2 2-3 3 5H7Z', ['administrator', 'tu']],
         'profil'     => ['Profil Sekolah', 'profil.php', 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6Zm0 14c-2.8 0-6-1.5-7.8-4.2.2-2.3 5.3-3.6 7.8-3.6s7.6 1.3 7.8 3.6C18 17.5 14.8 19 12 19Z', ['administrator', 'tu']],
         'sambutan'   => ['Sambutan Kepsek', 'sambutan.php', 'M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm0 2c-3.3 0-8 1.7-8 5v3h16v-3c0-3.3-4.7-5-8-5Z', ['administrator', 'tu']],
+        'karyawan'   => ['Data Karyawan', 'karyawan.php', 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-3.3 0-6 1.7-6 4v3h12v-3c0-2.3-2.7-4-6-4Zm7-2h5v2h-5v-2Zm0 4h5v2h-5v-2Z', []],
         'pengguna'   => ['Pengguna', 'pengguna.php', 'M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4 0-8 2-8 5v1h16v-1c0-3-4-5-8-5Z', ['administrator']],
         'server'     => ['Pengaturan Server', 'server.php', 'M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm0 4h16v8H4V8Zm3 1H5v2h2V9Zm3 0H8v2h2V9Z', ['administrator']],
         'api'        => ['API Eksternal', 'api-eksternal.php', 'M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm0 2a8 8 0 1 1-8 8 8 8 0 0 1 8-8Zm0 11a3 3 0 1 1 3-3 3 3 0 0 1-3 3Zm-1-10h2v6h-2V5Z', ['administrator']],
