@@ -258,6 +258,8 @@ CREATE TABLE IF NOT EXISTS users (
 
 -- ---------- HAK AKSES FITUR PANEL ----------
 -- Administrator selalu memiliki akses penuh; baris di bawah ini mengatur TU/GURU.
+-- Tabel yang sama juga menyimpan izin portal untuk role siswa/calon
+-- (fitur: portal, portal-lengkapi, portal-status, portal-password).
 CREATE TABLE IF NOT EXISTS role_permissions (
     id       INTEGER PRIMARY KEY AUTOINCREMENT,
     role     TEXT NOT NULL,
@@ -265,6 +267,24 @@ CREATE TABLE IF NOT EXISTS role_permissions (
     allowed  INTEGER NOT NULL DEFAULT 0,
     UNIQUE(role, feature)
 );
+
+-- ---------- DATA KARYAWAN / PEGAWAI ----------
+CREATE TABLE IF NOT EXISTS karyawan (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    no_induk     TEXT UNIQUE NOT NULL,                     -- nomor induk karyawan
+    nama         TEXT NOT NULL,
+    jabatan      TEXT,                                     -- jabatan / posisi
+    tgl_masuk    TEXT,                                     -- YYYY-MM-DD
+    tgl_berhenti TEXT,                                     -- YYYY-MM-DD, kosong = masih aktif
+    no_hp        TEXT,
+    email        TEXT,
+    alamat       TEXT,
+    status       TEXT NOT NULL DEFAULT 'aktif',            -- aktif | nonaktif
+    catatan      TEXT,
+    created_at   TEXT DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_karyawan_status ON karyawan(status);
+CREATE INDEX IF NOT EXISTS idx_karyawan_no_induk ON karyawan(no_induk);
 
 -- ---------- DATA AWAL JALUR PPDB ----------
 -- INSERT OR IGNORE aman dijalankan berulang: tidak menimpa data yang sudah ada.

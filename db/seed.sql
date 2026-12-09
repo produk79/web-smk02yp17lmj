@@ -77,3 +77,22 @@ INSERT INTO stats (id, angka, label, suffix) VALUES
 (2, 92, 'Guru & Tenaga Kependidikan', ''),
 (3, 6, 'Kompetensi Keahlian', ''),
 (4, 350, 'Prestasi Siswa', '+');
+
+-- ---------- DATA KARYAWAN / PEGAWAI ----------
+DELETE FROM karyawan;
+INSERT INTO karyawan (id, no_induk, nama, jabatan, tgl_masuk, tgl_berhenti, no_hp, email, alamat, status, catatan) VALUES
+(1, 'KRY-001', 'Drs. Bambang Suryadi, M.Pd.', 'Kepala Sekolah', '2008-07-01', '', '0812-3456-7891', 'bambang.suryadi@smkcendekia.sch.id', 'Jl. Pendidikan No. 1, Lowokwaru, Malang', 'aktif', ''),
+(2, 'KRY-002', 'Ratna Dewi, S.Pd.', 'Wakil Kepala Sekolah Bidang Kurikulum', '2010-07-15', '', '0812-3456-7892', 'ratna.dewi@smkcendekia.sch.id', 'Jl. Soekarno-Hatta No. 45, Malang', 'aktif', ''),
+(3, 'KRY-003', 'Hendra Wijaya, S.T.', 'Guru Informatika / Pembina Robotik', '2014-07-01', '', '0812-3456-7893', 'hendra.wijaya@smkcendekia.sch.id', 'Jl. Ijen No. 12, Malang', 'aktif', 'Pembina ekstrakurikuler robotik'),
+(4, 'KRY-004', 'Sutrisno, S.Pd.', 'Kepala Program Keahlian TKRO', '2011-07-18', '', '0813-2345-6789', 'sutrisno@smkcendekia.sch.id', 'Jl. Sulfat No. 88, Malang', 'aktif', ''),
+(5, 'KRY-005', 'Dinda Ayu Lestari, S.Ds.', 'Guru Desain Komunikasi Visual', '2017-07-17', '', '0813-3456-7890', 'dinda.ayu@smkcendekia.sch.id', 'Jl. Kawi No. 21, Malang', 'aktif', ''),
+(6, 'KRY-006', 'Ahmad Fauzi, S.Kom.', 'Guru Rekayasa Perangkat Lunak', '2016-01-04', '', '0813-4567-8901', 'ahmad.fauzi@smkcendekia.sch.id', 'Jl. Semeru No. 7, Malang', 'aktif', ''),
+(7, 'KRY-007', 'Siti Nurhaliza, S.E.', 'Guru Akuntansi dan Keuangan Lembaga', '2013-07-15', '', '0813-5678-9012', 'siti.nurhaliza@smkcendekia.sch.id', 'Jl. Basuki Rahmat No. 3, Malang', 'aktif', ''),
+(8, 'KRY-008', 'Agus Setiawan, S.Pd.', 'Guru Matematika', '2015-07-13', '', '0813-6789-0123', 'agus.setiawan@smkcendekia.sch.id', 'Jl. MT Haryono No. 19, Malang', 'aktif', ''),
+(9, 'KRY-009', 'Maya Puspitasari, S.Pd.', 'Guru Bahasa Inggris', '2018-07-16', '', '0813-7890-1234', 'maya.puspitasari@smkcendekia.sch.id', 'Jl. Danau Toba No. 5, Malang', 'aktif', ''),
+(10, 'KRY-010', 'Rudi Hartono', 'Staf Tata Usaha', '2012-02-01', '', '0813-8901-2345', 'rudi.hartono@smkcendekia.sch.id', 'Jl. Candi Mendut No. 11, Malang', 'aktif', ''),
+(11, 'KRY-011', 'Nia Kurniawati, A.Md.', 'Staf Perpustakaan', '2019-08-01', '2024-06-30', '0813-9012-3456', 'nia.kurniawati@smkcendekia.sch.id', 'Jl. Candi Panggung No. 8, Malang', 'nonaktif', 'Pindah domisili'),
+(12, 'KRY-012', 'Dedi Santoso', 'Teknisi Laboratorium Komputer', '2020-09-01', '', '0821-1234-5678', 'dedi.santoso@smkcendekia.sch.id', 'Jl. Simpang Sulfat No. 2, Malang', 'aktif', ''),
+(13, 'KRY-013', 'Lestari Wulandari, S.Psi.', 'Guru Bimbingan Konseling', '2021-07-19', '', '0821-2345-6789', 'lestari.wulandari@smkcendekia.sch.id', 'Jl. Araya No. 33, Malang', 'aktif', ''),
+(14, 'KRY-014', 'Joko Prasetyo', 'Petugas Keamanan', '2018-01-08', '2025-12-31', '0821-3456-7890', '', 'Jl. Raya Tlogomas No. 60, Malang', 'nonaktif', 'Pensiun'),
+(15, 'KRY-015', 'Wulan Sari, S.Pd.', 'Guru Teknik dan Bisnis Sepeda Motor', '2022-07-18', '', '0821-4567-8901', 'wulan.sari@smkcendekia.sch.id', 'Jl. Joyo Agung No. 14, Malang', 'aktif', '');
